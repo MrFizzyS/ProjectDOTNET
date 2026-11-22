@@ -55,6 +55,7 @@ public static class Extensions
                 .AddHttpClientInstrumentation()
                 .AddSqlClientInstrumentation()
                 .AddSource(BusinessTelemetry.Source.Name)
+                .AddSource("Platform.Messaging")
                 .AddSource("MongoDB.Driver"))
             .WithMetrics(metrics => metrics
                 .AddAspNetCoreInstrumentation()

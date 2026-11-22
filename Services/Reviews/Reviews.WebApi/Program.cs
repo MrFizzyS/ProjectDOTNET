@@ -9,9 +9,14 @@ using Reviews.WebApi;
 using Reviews.WebApi.GrpcServices;
 using Reviews.WebApi.HealthChecks;
 using Reviews.WebApi.Metrics;
+using Platform.EventBus;
+using Reviews.WebApi.IntegrationEvents;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddScoped<ProductRenamedHandler>();
+builder.Services.AddHostedService<CatalogEventsConsumer>();
 builder.AddRedisDistributedCache("redis",
     configureSettings: s => s.DisableHealthChecks = true,
     configureOptions: RedisDefaults.FailFast);

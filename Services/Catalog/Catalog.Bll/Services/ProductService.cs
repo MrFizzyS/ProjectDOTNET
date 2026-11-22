@@ -7,6 +7,9 @@ using Catalog.Bll.Specifications;
 using Catalog.Bll.Validation;
 using FluentValidation;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Platform.EventBus;
+using Platform.EventBus.Events;
 
 namespace Catalog.Bll.Services;
 
@@ -15,7 +18,10 @@ public sealed class ProductService(
     IMapper mapper,
     IValidator<CreateProductDto> createValidator,
     IValidator<UpdateProductDto> updateValidator,
-    IValidator<ProductQueryDto> queryValidator) : IProductService
+    IValidator<ProductQueryDto> queryValidator,
+    IEventPublisher publisher,
+    ICorrelationIdProvider correlation,
+    ILogger<ProductService> logger) : IProductService
 {
     public async Task<PagedResultDto<ProductDto>> GetAllAsync(ProductQueryDto query, CancellationToken cancellationToken = default)
     {
@@ -55,6 +61,12 @@ public sealed class ProductService(
             request.ProductType, request.UnitPrice, request.StockQuantity, request.GameSystemId);
         await unitOfWork.Products.AddAsync(product, cancellationToken);
         await SaveNewProductAsync(sku, cancellationToken);
+
+        await PublishAsync(
+            new ProductCreatedEvent(product.ProductId, product.Sku, product.Name, product.UnitPrice)
+            { CorrelationId = correlation.Current },
+            CatalogRoutingKeys.Created, cancellationToken);
+
         return mapper.Map<ProductDto>(product);
     }
 
@@ -64,6 +76,9 @@ public sealed class ProductService(
         var product = await unitOfWork.Products.GetByIdAsync([productId], cancellationToken)
             ?? throw new EntityNotFoundException($"Product '{productId}' was not found.");
         EnsureCurrentVersion(product, request.RowVersion);
+
+        var oldName = product.Name;
+        var oldPrice = product.UnitPrice;
 
         var sku = NormalizeSku(request.Sku);
         await EnsureGameSystemExistsAsync(request.GameSystemId, cancellationToken);
@@ -92,6 +107,19 @@ public sealed class ProductService(
             throw;
         }
 
+        var correlationId = correlation.Current;
+        if (oldPrice != product.UnitPrice)
+            await PublishAsync(
+                new ProductPriceChangedEvent(product.ProductId, product.Sku, product.Name, oldPrice, product.UnitPrice)
+                { CorrelationId = correlationId },
+                CatalogRoutingKeys.PriceChanged, cancellationToken);
+
+        if (!string.Equals(oldName, product.Name, StringComparison.Ordinal))
+            await PublishAsync(
+                new ProductRenamedEvent(product.ProductId, product.Sku, oldName, product.Name, product.UnitPrice)
+                { CorrelationId = correlationId },
+                CatalogRoutingKeys.Renamed, cancellationToken);
+
         return mapper.Map<ProductDto>(product);
     }
 
@@ -107,6 +135,24 @@ public sealed class ProductService(
         catch (DbUpdateConcurrencyException)
         {
             throw new BusinessConflictException("The product changed while it was being deleted. Reload and retry.");
+        }
+
+        await PublishAsync(
+            new ProductDeletedEvent(productId) { CorrelationId = correlation.Current },
+            CatalogRoutingKeys.Deleted, cancellationToken);
+    }
+
+    private async Task PublishAsync<T>(T @event, string routingKey, CancellationToken ct) where T : IntegrationEvent
+    {
+        try
+        {
+            await publisher.PublishAsync(@event, MessagingTopology.CatalogExchange, routingKey, ct);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogError(ex,
+                "Failed to publish {EventType} {EventId} after DB commit (CorrelationId {CorrelationId}); event is LOST without outbox",
+                typeof(T).Name, @event.EventId, @event.CorrelationId);
         }
     }
 

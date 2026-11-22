@@ -14,12 +14,15 @@ using Catalog.Api.HealthChecks;
 using Catalog.Api.Metrics;
 using Catalog.Bll.Caching;
 using Platform.ServiceDefaults.Caching;
+using Platform.EventBus;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
 builder.AddRedisDistributedCache("redis",
     configureSettings: s => s.DisableHealthChecks = true,
     configureOptions: RedisDefaults.FailFast);
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddEventBusPublisher();
 builder.Services.AddGrpc(options => options.Interceptors.Add<GrpcLoggingInterceptor>());
 builder.Host.UseSerilog((context, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
@@ -59,6 +62,7 @@ if (app.Configuration.GetValue("Database:InitializeOnStartup", true))
     await scope.ServiceProvider.GetRequiredService<ICatalogStartupInitializer>().InitializeAsync();
 }
 app.UseExceptionHandler();
+app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseSwagger();
 app.UseSwaggerUI();

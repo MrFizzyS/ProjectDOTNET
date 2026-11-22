@@ -33,7 +33,6 @@ public interface IOrderLineRepository : IGenericRepository<OrderLine>
     Task<int> DeleteByOrderAsync(Guid orderId, CancellationToken ct = default);
 }
 
-// Scoped session: every repository in a Unit of Work receives this same connection and transaction.
 public sealed class SqlSession(string connectionString) : IAsyncDisposable
 {
     public SqlConnection Connection { get; } = new(connectionString);
@@ -52,18 +51,19 @@ public sealed class SqlSession(string connectionString) : IAsyncDisposable
 public interface IUnitOfWork : IAsyncDisposable
 {
     ICustomerRepository Customers { get; } ISalesOrderRepository Orders { get; } IProductSnapshotRepository Products { get; } IOrderLineRepository Lines { get; }
+    IProcessedEventRepository ProcessedEvents { get; } IProductSyncRepository ProductSync { get; }
     Task BeginAsync(IsolationLevel isolation = IsolationLevel.ReadCommitted, CancellationToken ct = default);
     Task CommitAsync(CancellationToken ct = default); Task RollbackAsync(CancellationToken ct = default);
 }
-public sealed class UnitOfWork(SqlSession session, ICustomerRepository customers, ISalesOrderRepository orders, IProductSnapshotRepository products, IOrderLineRepository lines) : IUnitOfWork
+public sealed class UnitOfWork(SqlSession session, ICustomerRepository customers, ISalesOrderRepository orders, IProductSnapshotRepository products, IOrderLineRepository lines, IProcessedEventRepository processedEvents, IProductSyncRepository productSync) : IUnitOfWork
 {
     public ICustomerRepository Customers { get; } = customers; public ISalesOrderRepository Orders { get; } = orders; public IProductSnapshotRepository Products { get; } = products; public IOrderLineRepository Lines { get; } = lines;
+    public IProcessedEventRepository ProcessedEvents { get; } = processedEvents; public IProductSyncRepository ProductSync { get; } = productSync;
     public Task BeginAsync(IsolationLevel isolation = IsolationLevel.ReadCommitted, CancellationToken ct = default) => session.BeginAsync(isolation, ct);
     public Task CommitAsync(CancellationToken ct = default) => session.CommitAsync(ct); public Task RollbackAsync(CancellationToken ct = default) => session.RollbackAsync(ct);
     public ValueTask DisposeAsync() => session.DisposeAsync();
 }
 
-// Shared Dapper CRUD; each concrete repository supplies safe, fixed SQL for its entity.
 public abstract class BaseDapperRepository<T>(SqlSession session) : IGenericRepository<T> where T : class
 {
     protected SqlSession Session { get; } = session;
@@ -77,7 +77,6 @@ public abstract class BaseDapperRepository<T>(SqlSession session) : IGenericRepo
     public Task<int> DeleteAsync(object id, CancellationToken ct = default) => Session.Connection.ExecuteAsync(new CommandDefinition(SoftDeleteSql, IdParameters(id), Session.Transaction, cancellationToken: ct));
 }
 
-// Deliberately pure ADO.NET: parameterized SqlCommand and manual SqlDataReader mapping.
 public sealed class CustomerRepository(SqlSession session) : ICustomerRepository
 {
     private SqlConnection C => session.Connection; private SqlTransaction? Tx => session.Transaction;
@@ -147,7 +146,7 @@ public sealed class DatabaseInitializer(string connectionString) : IDatabaseInit
     public async Task InitializeAsync(CancellationToken ct=default)
     {
         await using var connection=new SqlConnection(connectionString); await connection.OpenAsync(ct);
-        foreach(var resource in new[]{"Orders.Dal.Sql.schema.sql","Orders.Dal.Sql.procedures.sql","Orders.Dal.Sql.seed.sql"})
+        foreach(var resource in new[]{"Orders.Dal.Sql.schema.sql","Orders.Dal.Sql.001_ProcessedEvents.sql","Orders.Dal.Sql.procedures.sql","Orders.Dal.Sql.seed.sql"})
         {
             await using var stream=typeof(DatabaseInitializer).Assembly.GetManifestResourceStream(resource) ?? throw new InvalidOperationException($"Missing embedded SQL script: {resource}");
             using var reader=new StreamReader(stream);var script=await reader.ReadToEndAsync(ct);

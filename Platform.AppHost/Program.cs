@@ -15,11 +15,17 @@ var redis = builder.AddRedis("redis")
     .WithDataVolume()
     .WithRedisInsight();
 
+var rabbitPassword = builder.AddParameter("rabbit-password", secret: true);
+var rabbit = builder.AddRabbitMQ("messaging", password: rabbitPassword)
+    .WithDataVolume()
+    .WithManagementPlugin(port: 15672);
+
 var ordersApi = builder.AddProject<Projects.Orders_Api>("orders-api")
     .WithHttpEndpoint(port: 5101, name: "http")
     .WithHttpsEndpoint(port: 7101, name: "grpc")
     .WithReference(ordersDatabase).WaitFor(ordersDatabase)
     .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
 
 var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
@@ -27,6 +33,7 @@ var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
     .WithHttpsEndpoint(port: 7102, name: "grpc")
     .WithReference(catalogDatabase).WaitFor(catalogDatabase)
     .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
 
 var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
@@ -34,6 +41,7 @@ var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
     .WithHttpsEndpoint(port: 7103, name: "grpc")
     .WithReference(reviewsDatabase).WaitFor(reviewsDatabase)
     .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
 
 var aggregator = builder.AddProject<Projects.Platform_Aggregator>("aggregator")

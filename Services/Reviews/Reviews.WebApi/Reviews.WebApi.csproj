@@ -17,4 +17,7 @@
   <ItemGroup>
   <Protobuf Include="Protos\reviews.proto" GrpcServices="Server" />
 </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform.EventBus\Platform.EventBus.csproj" />
+  </ItemGroup>
 </Project>

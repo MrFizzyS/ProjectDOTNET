@@ -11,9 +11,14 @@ using Platform.ServiceDefaults.Caching;
 using Platform.ServiceDefaults.Rpc;
 using Orders.Api.HealthChecks;
 using Orders.Api.Metrics;
+using Orders.Api.IntegrationEvents;
+using Platform.EventBus;
 
 var builder=WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddScoped<ProductSyncHandler>();
+builder.Services.AddHostedService<CatalogEventsConsumer>();
 builder.Services.AddOrdersHealthChecks(builder.Configuration);
 builder.Services.AddLogging();
 builder.Services.AddOrdersDal(builder.Configuration);
