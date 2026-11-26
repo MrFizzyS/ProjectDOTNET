@@ -13,9 +13,11 @@ using Orders.Api.HealthChecks;
 using Orders.Api.Metrics;
 using Orders.Api.IntegrationEvents;
 using Platform.EventBus;
+using Platform.ServiceDefaults.Security;
 
 var builder=WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
+builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
 builder.AddRabbitMQClient("messaging");
 builder.Services.AddScoped<ProductSyncHandler>();
 builder.Services.AddHostedService<CatalogEventsConsumer>();
@@ -46,7 +48,7 @@ if(app.Configuration.GetValue("Database:InitializeOnStartup",true))
     await using var scope=app.Services.CreateAsyncScope();
     await scope.ServiceProvider.GetRequiredService<IDatabaseInitializer>().InitializeAsync();
 }
-app.UseExceptionHandler(); app.UseSwagger(); app.UseSwaggerUI(); app.MapGrpcService<OrdersGrpcService>(); app.MapControllers(); app.MapGrpcHealthChecksService(); app.MapDefaultEndpoints(); app.Run();
+app.UseExceptionHandler(); app.UseAuthentication(); app.UseAuthorization(); app.UseSwagger(); app.UseSwaggerUI(); app.MapGrpcService<OrdersGrpcService>(); app.MapControllers(); app.MapGrpcHealthChecksService(); app.MapDefaultEndpoints(); app.Run();
 
 public sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails,ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {

@@ -15,9 +15,11 @@ using Catalog.Api.Metrics;
 using Catalog.Bll.Caching;
 using Platform.ServiceDefaults.Caching;
 using Platform.EventBus;
+using Platform.ServiceDefaults.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
+builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
 builder.AddRedisDistributedCache("redis",
     configureSettings: s => s.DisableHealthChecks = true,
     configureOptions: RedisDefaults.FailFast);
@@ -62,6 +64,8 @@ if (app.Configuration.GetValue("Database:InitializeOnStartup", true))
     await scope.ServiceProvider.GetRequiredService<ICatalogStartupInitializer>().InitializeAsync();
 }
 app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging();
 app.UseSwagger();

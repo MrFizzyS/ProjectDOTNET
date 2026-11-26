@@ -1,12 +1,14 @@
 using Platform.ServiceDefaults;
 using Serilog;
 using Yarp.ReverseProxy.Model;
+using Platform.ServiceDefaults.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
 builder.Services.AddServiceDiscovery();
+builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
 
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"))
@@ -43,6 +45,8 @@ app.Use(async (context, next) =>
     }
 });
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapDefaultEndpoints();
 app.MapReverseProxy();
 

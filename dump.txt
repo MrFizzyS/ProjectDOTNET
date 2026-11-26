@@ -1,0 +1,2510 @@
+=================== TREE ===================
+./.gitignore
+./Platform.Aggregator/Aggregation/ProductOverviewAggregator.cs
+./Platform.Aggregator/Aggregation/ProductOverviewCache.cs
+./Platform.Aggregator/Clients/GrpcServiceClients.cs
+./Platform.Aggregator/Clients/ServiceCall.cs
+./Platform.Aggregator/Contracts/ProductOverviewDto.cs
+./Platform.Aggregator/HealthChecks/GrpcDependencyHealthCheck.cs
+./Platform.Aggregator/Json/AggregatorJson.cs
+./Platform.Aggregator/Metrics/AggregatorMetrics.cs
+./Platform.Aggregator/Platform.Aggregator.csproj
+./Platform.Aggregator/Program.cs
+./Platform.Aggregator/Resilience/ResilienceProfiles.cs
+./Platform.ApiGateway/Platform.ApiGateway.csproj
+./Platform.ApiGateway/Program.cs
+./Platform.ApiGateway/appsettings.json
+./Platform.AppHost/Platform.AppHost.csproj
+./Platform.AppHost/Program.cs
+./Platform.AppHost/Properties/launchSettings.json
+./Platform.EventBus/AmqpHeaders.cs
+./Platform.EventBus/Correlation.cs
+./Platform.EventBus/EventBusExtensions.cs
+./Platform.EventBus/Events/CatalogEvents.cs
+./Platform.EventBus/Events/IntegrationEvent.cs
+./Platform.EventBus/IEventPublisher.cs
+./Platform.EventBus/JsonDefaults.cs
+./Platform.EventBus/MessagingTopology.cs
+./Platform.EventBus/Platform.EventBus.csproj
+./Platform.EventBus/RabbitMqConsumerBase.cs
+./Platform.EventBus/RabbitMqEventPublisher.cs
+./Platform.EventBus/TracePropagation.cs
+./Platform.ServiceDefaults/BusinessTelemetry.cs
+./Platform.ServiceDefaults/Cashing/CacheMetrics.cs
+./Platform.ServiceDefaults/Cashing/RedisDefaults.cs
+./Platform.ServiceDefaults/Cashing/TieredCache.cs
+./Platform.ServiceDefaults/CorrelationIdDelegatingHandler.cs
+./Platform.ServiceDefaults/CorrelationIdMiddleware.cs
+./Platform.ServiceDefaults/Extensions.cs
+./Platform.ServiceDefaults/HealthChecks/HealthResponseWriter.cs
+./Platform.ServiceDefaults/HealthChecks/RedisHealthCheckExtensions.cs
+./Platform.ServiceDefaults/Platform.ServiceDefaults.csproj
+./Platform.ServiceDefaults/Rpc/GrpcLoggingInterceptor.cs
+./Platform.slnx
+./README.md
+./Services/Catalog/Catalog.Api/Catalog.Api.csproj
+./Services/Catalog/Catalog.Api/Controllers/ProductsController.cs
+./Services/Catalog/Catalog.Api/Grpc/CatalogGrpcService.cs
+./Services/Catalog/Catalog.Api/HealthChecks/CatalogHealthChecks.cs
+./Services/Catalog/Catalog.Api/Metrics/CatalogMetrics.cs
+./Services/Catalog/Catalog.Api/Metrics/MeteredProductService.cs
+./Services/Catalog/Catalog.Api/Program.cs
+./Services/Catalog/Catalog.Api/Protos/catalog.proto
+./Services/Catalog/Catalog.Api/appsettings.json
+./Services/Catalog/Catalog.Bll/Caching/CatalogCache.cs
+./Services/Catalog/Catalog.Bll/Catalog.Bll.csproj
+./Services/Catalog/Catalog.Bll/CatalogBllServiceCollectionExtensions.cs
+./Services/Catalog/Catalog.Bll/Contracts/ProductDtos.cs
+./Services/Catalog/Catalog.Bll/Exceptions.cs
+./Services/Catalog/Catalog.Bll/Mapping/CatalogMappingProfile.cs
+./Services/Catalog/Catalog.Bll/Services/CatalogStartupInitializer.cs
+./Services/Catalog/Catalog.Bll/Services/ICatalogStartupInitializer.cs
+./Services/Catalog/Catalog.Bll/Services/IProductService.cs
+./Services/Catalog/Catalog.Bll/Services/ProductService.cs
+./Services/Catalog/Catalog.Bll/Specifications/ProductCatalogSpecification.cs
+./Services/Catalog/Catalog.Bll/Validation/ProductRequestValidators.cs
+./Services/Catalog/Catalog.Bll/Validation/RequestValidationException.cs
+./Services/Catalog/Catalog.Dal/AppDbContext.cs
+./Services/Catalog/Catalog.Dal/Catalog.Dal.csproj
+./Services/Catalog/Catalog.Dal/CatalogDalServiceCollectionExtensions.cs
+./Services/Catalog/Catalog.Dal/Configurations/CatalogCollectionConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/CategoryConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/CollectionItemConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/GameSystemConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/ProductCategoryConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/ProductConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/ProductDetailConfiguration.cs
+./Services/Catalog/Catalog.Dal/Configurations/ProductImageConfiguration.cs
+./Services/Catalog/Catalog.Dal/DesignTimeDbContextFactory.cs
+./Services/Catalog/Catalog.Dal/Initialization/CatalogDatabaseInitializer.cs
+./Services/Catalog/Catalog.Dal/Initialization/ICatalogDatabaseInitializer.cs
+./Services/Catalog/Catalog.Dal/Repositories/BaseEfRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/IGenericRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/IProductCategoryRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/IProductImageRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/IProductRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/ProductCategoryRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/ProductImageRepository.cs
+./Services/Catalog/Catalog.Dal/Repositories/ProductRepository.cs
+./Services/Catalog/Catalog.Dal/Specifications/ISpecification.cs
+./Services/Catalog/Catalog.Dal/Specifications/SpecificationEvaluator.cs
+./Services/Catalog/Catalog.Dal/UnitOfWork/CatalogUnitOfWork.cs
+./Services/Catalog/Catalog.Dal/UnitOfWork/ICatalogUnitOfWork.cs
+./Services/Catalog/Catalog.Domain/Catalog.Domain.csproj
+./Services/Catalog/Catalog.Domain/Entities.cs
+./Services/Catalog/Catalog.Domain/Exceptions.cs
+./Services/Orders/Orders.Api/Controllers/CustomersController.cs
+./Services/Orders/Orders.Api/Controllers/OrdersController.cs
+./Services/Orders/Orders.Api/Controllers/ProductsController.cs
+./Services/Orders/Orders.Api/Grpc/OrdersGrpcService.cs
+./Services/Orders/Orders.Api/HealthChecks/OrdersHealthChecks.cs
+./Services/Orders/Orders.Api/IntegrationEvents/CatalogEventsConsumer.cs
+./Services/Orders/Orders.Api/IntegrationEvents/ProductSyncHandler.cs
+./Services/Orders/Orders.Api/Metrics/MeteredOrderService.cs
+./Services/Orders/Orders.Api/Metrics/OrderMetrics.cs
+./Services/Orders/Orders.Api/Orders.Api.csproj
+./Services/Orders/Orders.Api/Program.cs
+./Services/Orders/Orders.Api/Protos/orders.proto
+./Services/Orders/Orders.Api/appsettings.json
+./Services/Orders/Orders.Bll/Caching/OrdersCache.cs
+./Services/Orders/Orders.Bll/Contracts.cs
+./Services/Orders/Orders.Bll/Orders.Bll.csproj
+./Services/Orders/Orders.Bll/Services.cs
+./Services/Orders/Orders.Dal/DependencyInjection.cs
+./Services/Orders/Orders.Dal/EventInbox.cs
+./Services/Orders/Orders.Dal/Orders.Dal.csproj
+./Services/Orders/Orders.Dal/Repositories.cs
+./Services/Orders/Orders.Domain/Models.cs
+./Services/Orders/Orders.Domain/Orders.Domain.csproj
+./Services/Reviews/Reviews.Application/Caching/ReviewsCaching.cs
+./Services/Reviews/Reviews.Application/Common/Behaviors/LoggingBehavior.cs
+./Services/Reviews/Reviews.Application/Common/Behaviors/PerformanceBehavior.cs
+./Services/Reviews/Reviews.Application/Common/Behaviors/ValidationBehavior.cs
+./Services/Reviews/Reviews.Application/Common/Exceptions/ConflictException.cs
+./Services/Reviews/Reviews.Application/Common/Exceptions/NotFoundException.cs
+./Services/Reviews/Reviews.Application/Common/Interfaces/IReviewQueries.cs
+./Services/Reviews/Reviews.Application/Common/Models/PagedResult.cs
+./Services/Reviews/Reviews.Application/Common/Models/ReviewDto.cs
+./Services/Reviews/Reviews.Application/DependencyInjection.cs
+./Services/Reviews/Reviews.Application/Reviews.Application.csproj
+./Services/Reviews/Reviews.Application/Reviews/Commands/CreateReview/CreateReviewCommand.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/CreateReview/CreateReviewCommandHandler.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/CreateReview/CreateReviewCommandValidator.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/DeleteReview/DeleteReviewCommand.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/DeleteReview/DeleteReviewCommandHandler.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/DeleteReview/DeleteReviewCommandValidator.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/UpdateReview/UpdateReviewCommand.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/UpdateReview/UpdateReviewCommandHandler.cs
+./Services/Reviews/Reviews.Application/Reviews/Commands/UpdateReview/UpdateReviewCommandValidator.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewById/GetReviewByIdQuery.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewById/GetReviewByIdQueryHandler.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewById/GetReviewByIdQueryValidator.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewsList/GetReviewsListQuery.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewsList/GetReviewsListQueryHandler.cs
+./Services/Reviews/Reviews.Application/Reviews/Queries/GetReviewsList/GetReviewsListQueryValidator.cs
+./Services/Reviews/Reviews.Application/Reviews/Validators/ReviewAspectsDtoValidator.cs
+./Services/Reviews/Reviews.Domain/Common/BaseEntity.cs
+./Services/Reviews/Reviews.Domain/Common/ValueObject.cs
+./Services/Reviews/Reviews.Domain/Entities/Review.cs
+./Services/Reviews/Reviews.Domain/Entities/ReviewReply.cs
+./Services/Reviews/Reviews.Domain/Exceptions/DomainException.cs
+./Services/Reviews/Reviews.Domain/Interfaces/IReviewRepository.cs
+./Services/Reviews/Reviews.Domain/Reviews.Domain.csproj
+./Services/Reviews/Reviews.Domain/ValueObjects/Author.cs
+./Services/Reviews/Reviews.Domain/ValueObjects/ReviewAspects.cs
+./Services/Reviews/Reviews.Domain/ValueObjects/ReviewRating.cs
+./Services/Reviews/Reviews.Infrastructure/DependencyInjection.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/MongoDbContext.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/MongoDbOptions.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/MongoMappings.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/MongoReviewQueries.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/MongoReviewRepository.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/ReviewsMongoDbStartupService.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/Seeding/IDataSeeder.cs
+./Services/Reviews/Reviews.Infrastructure/Persistence/Seeding/ReviewsDataSeeder.cs
+./Services/Reviews/Reviews.Infrastructure/Reviews.Infrastructure.csproj
+./Services/Reviews/Reviews.WebApi/Contracts/ReviewRequests.cs
+./Services/Reviews/Reviews.WebApi/Controllers/ReviewsController.cs
+./Services/Reviews/Reviews.WebApi/Grpc/ChaosInterceptor.cs
+./Services/Reviews/Reviews.WebApi/Grpc/ReviewsGrpcService.cs
+./Services/Reviews/Reviews.WebApi/HealthChecks/ReviewsHealthChecks.cs
+./Services/Reviews/Reviews.WebApi/IntegrationEvents/CatalogEventsConsumer.cs
+./Services/Reviews/Reviews.WebApi/IntegrationEvents/ProductRenamedHandler.cs
+./Services/Reviews/Reviews.WebApi/Metrics/ReviewsMetrics.cs
+./Services/Reviews/Reviews.WebApi/Program.cs
+./Services/Reviews/Reviews.WebApi/Protos/reviews.proto
+./Services/Reviews/Reviews.WebApi/Reviews.WebApi.csproj
+./Services/Reviews/Reviews.WebApi/ReviewsExceptionHandler.cs
+./Services/Reviews/Reviews.WebApi/ReviewsMappingProfile.cs
+./Services/Reviews/Reviews.WebApi/appsettings.json
+./db/p1/procedures.sql
+./db/p1/schema.sql
+./db/p1/seed.sql
+./db/p2/catalog-ef-migrations.sql
+./db/p2/schema.sql
+./db/p2/seed.sql
+./db/p3/collections.js
+./db/p3/seed.js
+./docs/architecture.md
+./docs/catalog-api.md
+./docs/catalog-model.md
+./docs/orders-service.md
+
+=================== FILE: ./Platform.slnx ===================
+<Solution>
+  <Project Path="Platform.AppHost\Platform.AppHost.csproj" />
+  <Project Path="Platform.EventBus/Platform.EventBus.csproj" />
+  <Project Path="Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+  <Project Path="Platform.ApiGateway\Platform.ApiGateway.csproj" />
+  <Project Path="Platform.Aggregator\Platform.Aggregator.csproj" />
+  <Project Path="Services\Orders\Orders.Api\Orders.Api.csproj" />
+  <Project Path="Services\Orders\Orders.Bll\Orders.Bll.csproj" />
+  <Project Path="Services\Orders\Orders.Dal\Orders.Dal.csproj" />
+  <Project Path="Services\Orders\Orders.Domain\Orders.Domain.csproj" />
+  <Project Path="Services\Catalog\Catalog.Domain\Catalog.Domain.csproj" />
+  <Project Path="Services\Catalog\Catalog.Dal\Catalog.Dal.csproj" />
+  <Project Path="Services\Catalog\Catalog.Bll\Catalog.Bll.csproj" />
+  <Project Path="Services\Catalog\Catalog.Api\Catalog.Api.csproj" />
+  <Project Path="Services\Reviews\Reviews.Domain\Reviews.Domain.csproj" />
+  <Project Path="Services\Reviews\Reviews.Application\Reviews.Application.csproj" />
+  <Project Path="Services\Reviews\Reviews.Infrastructure\Reviews.Infrastructure.csproj" />
+  <Project Path="Services\Reviews\Reviews.WebApi\Reviews.WebApi.csproj" />
+</Solution>
+
+=================== FILE: ./Platform.AppHost/Platform.AppHost.csproj ===================
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="Aspire.AppHost.Sdk" Version="9.5.2" />
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><IsAspireHost>true</IsAspireHost>  <UserSecretsId>6fcb6c2d-e3a4-49b0-a726-0dd630f5b437</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.SqlServer" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.MongoDB" Version="9.5.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Platform.ApiGateway\Platform.ApiGateway.csproj" />
+    <ProjectReference Include="..\Platform.Aggregator\Platform.Aggregator.csproj" />
+    <ProjectReference Include="..\Services\Orders\Orders.Api\Orders.Api.csproj" />
+    <ProjectReference Include="..\Services\Orders\Orders.Bll\Orders.Bll.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Orders\Orders.Dal\Orders.Dal.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Orders\Orders.Domain\Orders.Domain.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Catalog\Catalog.Api\Catalog.Api.csproj" />
+    <ProjectReference Include="..\Services\Catalog\Catalog.Bll\Catalog.Bll.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Catalog\Catalog.Dal\Catalog.Dal.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Catalog\Catalog.Domain\Catalog.Domain.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Reviews\Reviews.WebApi\Reviews.WebApi.csproj" />
+    <ProjectReference Include="..\Services\Reviews\Reviews.Application\Reviews.Application.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Reviews\Reviews.Infrastructure\Reviews.Infrastructure.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Reviews\Reviews.Domain\Reviews.Domain.csproj" IsAspireProjectResource="false" />
+  </ItemGroup>
+</Project>
+
+=================== FILE: ./Platform.AppHost/Program.cs ===================
+var builder = DistributedApplication.CreateBuilder(args);
+
+var sqlPassword = builder.AddParameter("sql-password", secret: true);
+var sqlServer = builder.AddSqlServer("sql", sqlPassword)
+    .WithDataVolume();
+
+var ordersDatabase = sqlServer.AddDatabase("RpgOrdersDb");
+var catalogDatabase = sqlServer.AddDatabase("CatalogDb", "RpgCatalogDb");
+
+var mongoServer = builder.AddMongoDB("mongo")
+    .WithDataVolume();
+var reviewsDatabase = mongoServer.AddDatabase("ReviewsDb", "rpg_content");
+
+var redis = builder.AddRedis("redis")
+    .WithDataVolume()
+    .WithRedisInsight();
+
+var rabbitPassword = builder.AddParameter("rabbit-password", secret: true);
+var rabbit = builder.AddRabbitMQ("messaging", password: rabbitPassword)
+    .WithDataVolume()
+    .WithManagementPlugin(port: 15672);
+
+var ordersApi = builder.AddProject<Projects.Orders_Api>("orders-api")
+    .WithHttpEndpoint(port: 5101, name: "http")
+    .WithHttpsEndpoint(port: 7101, name: "grpc")
+    .WithReference(ordersDatabase).WaitFor(ordersDatabase)
+    .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
+    .WithHttpHealthCheck("/health/ready", endpointName: "http");
+
+var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
+    .WithHttpEndpoint(port: 5102, name: "http")
+    .WithHttpsEndpoint(port: 7102, name: "grpc")
+    .WithReference(catalogDatabase).WaitFor(catalogDatabase)
+    .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
+    .WithHttpHealthCheck("/health/ready", endpointName: "http");
+
+var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
+    .WithHttpEndpoint(port: 5103, name: "http")
+    .WithHttpsEndpoint(port: 7103, name: "grpc")
+    .WithReference(reviewsDatabase).WaitFor(reviewsDatabase)
+    .WithReference(redis).WaitFor(redis)
+    .WithReference(rabbit).WaitFor(rabbit)
+    .WithHttpHealthCheck("/health/ready", endpointName: "http");
+
+var aggregator = builder.AddProject<Projects.Platform_Aggregator>("aggregator")
+    .WithHttpEndpoint(port: 5104, name: "http")
+    .WithReference(ordersApi).WaitFor(ordersApi)
+    .WithReference(catalogApi).WaitFor(catalogApi)
+    .WithReference(reviewsApi).WaitFor(reviewsApi)
+    .WithReference(redis).WaitFor(redis)
+    .WithHttpHealthCheck("/health/ready", endpointName: "http");
+
+builder.AddProject<Projects.Platform_ApiGateway>("gateway")
+    .WithHttpEndpoint(port: 5000, name: "http")
+    .WithReference(ordersApi).WaitFor(ordersApi)
+    .WithReference(catalogApi).WaitFor(catalogApi)
+    .WithReference(reviewsApi).WaitFor(reviewsApi)
+    .WithReference(aggregator).WaitFor(aggregator)
+    .WithHttpHealthCheck("/health/live", endpointName: "http");
+
+builder.Build().Run();
+=================== FILE: ./Platform.ServiceDefaults/BusinessTelemetry.cs ===================
+using System.Diagnostics;
+
+namespace Platform.ServiceDefaults;
+
+public static class BusinessTelemetry
+{
+    public static readonly ActivitySource Source = new("Platform.Business");
+}
+=================== FILE: ./Platform.ServiceDefaults/Cashing/CacheMetrics.cs ===================
+using System.Diagnostics.Metrics;
+
+namespace Platform.ServiceDefaults.Caching;
+
+public static class CacheMetrics
+{
+    public const string MeterName = "Platform.Cache";
+
+    private static readonly Meter Meter = new(MeterName, "1.0.0");
+    private static readonly Counter<long> Hits = Meter.CreateCounter<long>("cache.hits", description: "Cache hits");
+    private static readonly Counter<long> Misses = Meter.CreateCounter<long>("cache.misses", description: "Cache misses");
+
+    public static void Hit(string level, string cache) =>
+        Hits.Add(1, new KeyValuePair<string, object?>("level", level), new KeyValuePair<string, object?>("cache", cache));
+
+    public static void Miss(string level, string cache) =>
+        Misses.Add(1, new KeyValuePair<string, object?>("level", level), new KeyValuePair<string, object?>("cache", cache));
+}
+=================== FILE: ./Platform.ServiceDefaults/Cashing/RedisDefaults.cs ===================
+using StackExchange.Redis;
+
+namespace Platform.ServiceDefaults.Caching;
+
+public static class RedisDefaults
+{
+    public static void FailFast(ConfigurationOptions options)
+    {
+        options.AbortOnConnectFail = false;
+        options.ConnectTimeout = 1000;
+        options.SyncTimeout = 1000;
+        options.AsyncTimeout = 1000;
+        options.BacklogPolicy = BacklogPolicy.FailFast;
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/Cashing/TieredCache.cs ===================
+using System.Collections.Concurrent;
+using System.Text.Json;
+using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
+
+namespace Platform.ServiceDefaults.Caching;
+
+public sealed record TieredCacheEntryOptions(TimeSpan L1Ttl, TimeSpan L2Ttl);
+
+public sealed class TieredCacheOptions
+{
+    public JsonSerializerOptions Json { get; } = new(JsonSerializerDefaults.Web);
+}
+
+public interface ITieredCache
+{
+    Task<T?> GetOrCreateAsync<T>(
+        string key,
+        Func<CancellationToken, Task<T?>> factory,
+        TieredCacheEntryOptions options,
+        CancellationToken cancellationToken = default) where T : class;
+
+    Task RemoveByPrefixAsync(string prefix, string reason, CancellationToken cancellationToken = default);
+}
+
+public sealed class TieredCache(
+    IMemoryCache l1,
+    IDistributedCache l2,
+    IOptions<TieredCacheOptions> options,
+    ILogger<TieredCache> logger) : ITieredCache
+{
+    // Реєстр ключів, записаних цим процесом: потрібен для інвалідації за префіксом.
+    private readonly ConcurrentDictionary<string, DateTime> _knownKeys = new();
+
+    private JsonSerializerOptions Json => options.Value.Json;
+
+    public async Task<T?> GetOrCreateAsync<T>(
+        string key,
+        Func<CancellationToken, Task<T?>> factory,
+        TieredCacheEntryOptions entryOptions,
+        CancellationToken cancellationToken = default) where T : class
+    {
+        var cacheName = key.Split(':', 2)[0];
+
+        if (l1.TryGetValue(key, out T? fromL1) && fromL1 is not null)
+        {
+            CacheMetrics.Hit("L1", cacheName);
+            logger.LogInformation("Cache HIT {CacheLevel} {CacheKey}", "L1", key);
+            return fromL1;
+        }
+        CacheMetrics.Miss("L1", cacheName);
+
+        try
+        {
+            var bytes = await l2.GetAsync(key, cancellationToken);
+            if (bytes is not null)
+            {
+                var fromL2 = JsonSerializer.Deserialize<T>(bytes, Json);
+                if (fromL2 is not null)
+                {
+                    CacheMetrics.Hit("L2", cacheName);
+                    logger.LogInformation("Cache HIT {CacheLevel} {CacheKey}", "L2", key);
+                    SetL1(key, fromL2, entryOptions);
+                    return fromL2;
+                }
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "L2 read failed for {CacheKey}; falling back to the source", key);
+        }
+
+        CacheMetrics.Miss("L2", cacheName);
+        logger.LogInformation("Cache MISS {CacheKey}; loading from the source", key);
+
+        var created = await factory(cancellationToken);
+        if (created is null)
+        {
+            return null; // 404 та порожні результати не кешуємо
+        }
+
+        _knownKeys[key] = DateTime.UtcNow + entryOptions.L2Ttl;
+        SetL1(key, created, entryOptions);
+        try
+        {
+            await l2.SetAsync(
+                key,
+                JsonSerializer.SerializeToUtf8Bytes(created, Json),
+                new DistributedCacheEntryOptions { AbsoluteExpirationRelativeToNow = entryOptions.L2Ttl },
+                cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "L2 write failed for {CacheKey}", key);
+        }
+
+        return created;
+    }
+
+    public async Task RemoveByPrefixAsync(string prefix, string reason, CancellationToken cancellationToken = default)
+    {
+        var removed = 0;
+        var now = DateTime.UtcNow;
+
+        foreach (var (key, expiresAt) in _knownKeys)
+        {
+            if (expiresAt < now)
+            {
+                _knownKeys.TryRemove(key, out _);
+                continue;
+            }
+
+            if (!key.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            l1.Remove(key);
+            try
+            {
+                await l2.RemoveAsync(key, cancellationToken);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                logger.LogWarning(ex, "L2 remove failed for {CacheKey}", key);
+            }
+
+            _knownKeys.TryRemove(key, out _);
+            removed++;
+        }
+
+        logger.LogInformation(
+            "Cache invalidated: prefix {CachePrefix}, {RemovedKeys} keys, reason {InvalidationReason}",
+            prefix, removed, reason);
+    }
+
+    private void SetL1<T>(string key, T value, TieredCacheEntryOptions o) where T : class =>
+        l1.Set(key, value, new MemoryCacheEntryOptions
+        {
+            Size = 1,
+            Priority = CacheItemPriority.Normal,
+            AbsoluteExpirationRelativeToNow = o.L1Ttl,
+            SlidingExpiration = TimeSpan.FromTicks(o.L1Ttl.Ticks / 2)
+        });
+}
+
+public static class TieredCacheServiceCollectionExtensions
+{
+    public static IServiceCollection AddTieredCache(
+        this IServiceCollection services,
+        Action<TieredCacheOptions>? configure = null,
+        long l1SizeLimit = 1024)
+    {
+        services.AddMemoryCache(options => options.SizeLimit = l1SizeLimit);
+        services.AddOptions<TieredCacheOptions>().Configure(o => configure?.Invoke(o));
+        services.AddSingleton<ITieredCache, TieredCache>();
+        return services;
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/CorrelationIdDelegatingHandler.cs ===================
+using System.Diagnostics;
+using Microsoft.AspNetCore.Http;
+
+namespace Platform.ServiceDefaults;
+
+public sealed class CorrelationIdDelegatingHandler(
+    IHttpContextAccessor httpContextAccessor) : DelegatingHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(
+        HttpRequestMessage request,
+        CancellationToken cancellationToken)
+    {
+        if (!request.Headers.Contains(
+                CorrelationIdMiddleware.HeaderName))
+        {
+            var correlationId =
+                httpContextAccessor.HttpContext?
+                    .Items[CorrelationIdMiddleware.ContextItemKey] as string
+                ?? Activity.Current?.TraceId.ToString()
+                ?? Guid.NewGuid().ToString();
+
+            request.Headers.TryAddWithoutValidation(
+                CorrelationIdMiddleware.HeaderName,
+                correlationId);
+        }
+
+        return base.SendAsync(request, cancellationToken);
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/CorrelationIdMiddleware.cs ===================
+using Serilog.Context;
+using Microsoft.AspNetCore.Http;
+
+namespace Platform.ServiceDefaults;
+
+public sealed class CorrelationIdMiddleware(RequestDelegate next)
+{
+    public const string HeaderName = "X-Correlation-Id";
+    public const string ContextItemKey = "CorrelationId";
+
+    public async Task InvokeAsync(HttpContext context)
+    {
+        var correlationId = context.Request.Headers[HeaderName].FirstOrDefault();
+
+        if (!Guid.TryParse(correlationId, out _))
+        {
+            correlationId = Guid.NewGuid().ToString();
+        }
+
+        context.Items[ContextItemKey] = correlationId;
+
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers[HeaderName] = correlationId;
+            return Task.CompletedTask;
+        });
+
+        using (LogContext.PushProperty("CorrelationId", correlationId))
+        {
+            await next(context);
+        }
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/Extensions.cs ===================
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using OpenTelemetry;
+using OpenTelemetry.Logs;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+using Serilog;
+using Serilog.Events;
+using Serilog.Formatting.Compact;
+using Platform.ServiceDefaults.Caching;
+
+namespace Platform.ServiceDefaults;
+
+public static class Extensions
+{
+    public static IHostApplicationBuilder AddServiceDefaults(
+        this IHostApplicationBuilder builder)
+    {
+        var environment = builder.Environment;
+
+        builder.Services.AddSerilog(
+            (services, loggerConfiguration) =>
+            {
+                loggerConfiguration
+                    .ReadFrom.Configuration(builder.Configuration)
+                    .ReadFrom.Services(services)
+                    .Enrich.FromLogContext()
+                    .Enrich.WithProperty("ServiceName", environment.ApplicationName)
+                    .Enrich.WithProperty("Environment", environment.EnvironmentName)
+                    .Enrich.WithMachineName()
+                    .Enrich.WithThreadId()
+                    .MinimumLevel.Is(
+                        environment.IsDevelopment()
+                            ? LogEventLevel.Debug
+                            : LogEventLevel.Information)
+                    .WriteTo.Console(new CompactJsonFormatter());
+            },
+            writeToProviders: true);
+
+        builder.Logging.AddOpenTelemetry(options =>
+        {
+            options.IncludeFormattedMessage = true;
+            options.IncludeScopes = true;
+        });
+
+        builder.Services.AddOpenTelemetry()
+            .ConfigureResource(resource => resource.AddService(environment.ApplicationName))
+            .WithTracing(tracing => tracing
+                .AddAspNetCoreInstrumentation()
+                .AddHttpClientInstrumentation()
+                .AddSqlClientInstrumentation()
+                .AddSource(BusinessTelemetry.Source.Name)
+                .AddSource("Platform.Messaging")
+                .AddSource("MongoDB.Driver"))
+            .WithMetrics(metrics => metrics
+                .AddAspNetCoreInstrumentation()
+                .AddHttpClientInstrumentation()
+                .AddMeter(
+                    CacheMetrics.MeterName,
+                    "Polly",                  
+                    "Orders.Api",
+                    "Catalog.Api",
+                    "Reviews.Api",
+                    "Platform.Aggregator")
+                .AddView("*.operation.duration", new ExplicitBucketHistogramConfiguration
+                {
+                    Boundaries = [5, 10, 25, 50, 100, 250, 500, 1000, 2500, 5000]
+                }));
+
+        if (!string.IsNullOrWhiteSpace(builder.Configuration["OTEL_EXPORTER_OTLP_ENDPOINT"]))
+        {
+            builder.Services.AddOpenTelemetry().UseOtlpExporter();
+        }
+
+        builder.Services.ConfigureHttpClientDefaults(http => http.AddStandardResilienceHandler());
+
+        builder.Services.AddHealthChecks()
+            .AddCheck("self", () => HealthCheckResult.Healthy(), ["live"]);
+
+        builder.Services.Configure<HealthCheckPublisherOptions>(o =>
+        {
+            o.Delay = TimeSpan.FromSeconds(2);
+            o.Period = TimeSpan.FromSeconds(10);
+        });
+
+        builder.Services.AddHttpContextAccessor();
+        builder.Services.AddTransient<CorrelationIdDelegatingHandler>();
+
+        return builder;
+    }
+
+    public static WebApplication MapDefaultEndpoints(this WebApplication app)
+    {
+        app.MapHealthChecks("/health", new HealthCheckOptions
+        {
+            ResponseWriter = HealthResponseWriter.WriteAsync
+        });
+        var live = new HealthCheckOptions { Predicate = r => r.Tags.Contains("live") };
+        app.MapHealthChecks("/alive", live);
+        app.MapHealthChecks("/health/live", live);
+        app.MapHealthChecks("/health/ready", new HealthCheckOptions
+        {
+            Predicate = r => r.Tags.Contains("ready"),
+            ResponseWriter = HealthResponseWriter.WriteAsync
+        });
+
+        return app;
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/HealthChecks/HealthResponseWriter.cs ===================
+using System.Text.Json;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+namespace Platform.ServiceDefaults;
+
+public static class HealthResponseWriter
+{
+    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web) { WriteIndented = true };
+
+    public static Task WriteAsync(HttpContext context, HealthReport report)
+    {
+        context.Response.ContentType = "application/json; charset=utf-8";
+
+        var payload = new
+        {
+            status = report.Status.ToString(),
+            totalDurationMs = Math.Round(report.TotalDuration.TotalMilliseconds, 1),
+            checks = report.Entries.Select(e => new
+            {
+                name = e.Key,
+                status = e.Value.Status.ToString(),
+                description = e.Value.Description,
+                durationMs = Math.Round(e.Value.Duration.TotalMilliseconds, 1),
+                tags = e.Value.Tags,
+                error = e.Value.Exception?.GetType().Name
+            })
+        };
+
+        return context.Response.WriteAsync(JsonSerializer.Serialize(payload, Options));
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/HealthChecks/RedisHealthCheckExtensions.cs ===================
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+namespace Platform.ServiceDefaults;
+
+public static class RedisHealthCheckExtensions
+{
+    public static IHealthChecksBuilder AddRedisCacheHealthCheck(
+        this IHealthChecksBuilder builder, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("redis");
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            return builder;
+        }
+
+        return builder.AddRedis(
+            redisConnectionString: connectionString,
+            name: "redis-cache",
+            failureStatus: HealthStatus.Degraded,
+            tags: ["cache", "redis", "ready"],
+            timeout: TimeSpan.FromSeconds(3));
+    }
+}
+=================== FILE: ./Platform.ServiceDefaults/Platform.ServiceDefaults.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+<ItemGroup>
+  <FrameworkReference Include="Microsoft.AspNetCore.App" />
+</ItemGroup>
+
+<ItemGroup>
+  <PackageReference Include="AspNetCore.HealthChecks.Redis" Version="9.0.0" />
+  <PackageReference Include="Grpc.AspNetCore.Server" Version="2.71.0" />
+  <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.9.0" />
+  <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.20.1" />
+  <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.20.1" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.20.2" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.20.2" />
+  <PackageReference Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.20.2" />
+  <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+  <PackageReference Include="Serilog.Enrichers.Environment" Version="3.0.1" />
+  <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+  <PackageReference Include="Serilog.Formatting.Compact" Version="3.0.0" />
+  <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.1" />
+  <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+</ItemGroup>
+</Project>
+=================== FILE: ./Platform.ServiceDefaults/Rpc/GrpcLoggingInterceptor.cs ===================
+using System.Diagnostics;
+using Grpc.Core;
+using Grpc.Core.Interceptors;
+using Microsoft.Extensions.Logging;
+
+namespace Platform.ServiceDefaults.Rpc;
+
+public sealed class GrpcLoggingInterceptor(ILogger<GrpcLoggingInterceptor> logger) : Interceptor
+{
+    public override async Task<TResponse> UnaryServerHandler<TRequest, TResponse>(
+        TRequest request,
+        ServerCallContext context,
+        UnaryServerMethod<TRequest, TResponse> continuation)
+    {
+        var start = Stopwatch.GetTimestamp();
+        try
+        {
+            var response = await continuation(request, context);
+            Log(context, StatusCode.OK, start, null);
+            return response;
+        }
+        catch (RpcException ex)
+        {
+            Log(context, ex.StatusCode, start, ex);
+            throw;
+        }
+        catch (Exception ex)
+        {
+            Log(context, StatusCode.Internal, start, ex);
+            throw new RpcException(new Status(StatusCode.Internal, "Internal server error."));
+        }
+    }
+
+    private void Log(ServerCallContext context, StatusCode status, long start, Exception? exception)
+    {
+        var level = status switch
+        {
+            StatusCode.OK => LogLevel.Information,
+            StatusCode.Internal or StatusCode.Unknown => LogLevel.Error,
+            _ => LogLevel.Warning
+        };
+
+        logger.Log(
+            level,
+            exception,
+            "gRPC {GrpcMethod} from {GrpcPeer} finished with {GrpcStatus} in {ElapsedMs} ms",
+            context.Method,
+            context.Peer,
+            status,
+            Stopwatch.GetElapsedTime(start).TotalMilliseconds);
+    }
+}
+=================== FILE: ./Platform.ApiGateway/appsettings.json ===================
+{
+  "AllowedHosts": "*",
+  "ReverseProxy": {
+    "Routes": {
+      "orders-route": {
+        "ClusterId": "orders-api",
+        "Order": 0,
+        "Match": {
+          "Path": "/api/orders/{**catch-all}"
+        }
+      },
+      "catalog-route": {
+        "ClusterId": "catalog-api",
+        "Order": 0,
+        "Match": {
+          "Path": "/api/catalog/{**catch-all}"
+        }
+      },
+      "reviews-route": {
+        "ClusterId": "reviews-api",
+        "Order": 0,
+        "Match": {
+          "Path": "/api/reviews/{**catch-all}"
+        }
+      },
+      "aggregator-fallback-route": {
+  "ClusterId": "aggregator",
+  "Order": 100,
+  "Match": {
+    "Path": "/aggregator/{**catch-all}"
+  },
+  "Transforms": [
+    {
+      "PathRemovePrefix": "/aggregator"
+    }
+  ]
+}
+    },
+    "Clusters": {
+      "orders-api": {
+        "Destinations": {
+          "destination1": {
+            "Address": "http://orders-api/"
+          }
+        }
+      },
+      "catalog-api": {
+        "Destinations": {
+          "destination1": {
+            "Address": "http://catalog-api/"
+          }
+        }
+      },
+      "reviews-api": {
+        "Destinations": {
+          "destination1": {
+            "Address": "http://reviews-api/"
+          }
+        }
+      },
+      "aggregator": {
+        "Destinations": {
+          "destination1": {
+            "Address": "http://aggregator/"
+          }
+        }
+      }
+    }
+  }
+}
+=================== FILE: ./Platform.ApiGateway/Platform.ApiGateway.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.ServiceDiscovery.Yarp" Version="9.5.2" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+  </ItemGroup>
+</Project>
+
+=================== FILE: ./Platform.ApiGateway/Program.cs ===================
+using Platform.ServiceDefaults;
+using Serilog;
+using Yarp.ReverseProxy.Model;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
+
+builder.Services.AddServiceDiscovery();
+
+builder.Services.AddReverseProxy()
+    .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"))
+    .AddServiceDiscoveryDestinationResolver();
+
+var app = builder.Build();
+
+app.UseMiddleware<CorrelationIdMiddleware>();
+
+app.UseSerilogRequestLogging(options =>
+{
+    options.MessageTemplate =
+        "HTTP {RequestMethod} {RequestPath} matched {RouteId} responded {StatusCode} in {Elapsed:0.0000} ms";
+
+    options.EnrichDiagnosticContext = (diagnosticContext, httpContext) =>
+    {
+        var routeId = httpContext.Items.TryGetValue("YarpRouteId", out var value)
+            ? value?.ToString() ?? "unmatched"
+            : "unmatched";
+
+        diagnosticContext.Set("RouteId", routeId);
+    };
+});
+
+app.Use(async (context, next) =>
+{
+    await next();
+
+    var proxyFeature = context.Features.Get<IReverseProxyFeature>();
+
+    if (proxyFeature is not null)
+    {
+        context.Items["YarpRouteId"] = proxyFeature.Route.Config.RouteId;
+    }
+});
+
+app.MapDefaultEndpoints();
+app.MapReverseProxy();
+
+app.Run();
+=================== FILE: ./Platform.Aggregator/Aggregation/ProductOverviewAggregator.cs ===================
+using System.Diagnostics;
+using Grpc.Core;
+using Platform.Aggregator.Clients;
+using Platform.Aggregator.Contracts;
+using Platform.Aggregator.Metrics;
+using Polly.CircuitBreaker;
+using Polly.Timeout;
+
+namespace Platform.Aggregator.Aggregation;
+
+public sealed class ProductOverviewAggregator(
+    OrdersServiceClient ordersClient,
+    CatalogServiceClient catalogClient,
+    ReviewsServiceClient reviewsClient,
+    ProductOverviewCache cache,
+    AggregatorMetrics metrics,
+    ILogger<ProductOverviewAggregator> logger)
+{
+    public async Task<ProductOverviewDto> GetAsync(Guid productId, CancellationToken cancellationToken)
+    {
+        var cached = await cache.TryGetAsync(productId, cancellationToken);
+        if (cached is not null)
+        {
+            return cached;
+        }
+
+        var catalogCall = CallAsync("catalog-api", ct => catalogClient.GetProductAsync(productId, ct), cancellationToken);
+        var ordersCall = CallAsync("orders-api", ct => ordersClient.GetOrdersByProductAsync(productId, ct), cancellationToken);
+        var reviewsCall = CallAsync("reviews-api", ct => reviewsClient.GetByProductAsync(productId, ct), cancellationToken);
+
+        await Task.WhenAll(catalogCall, ordersCall, reviewsCall);
+
+        var catalog = await catalogCall;
+        var orders = await ordersCall;
+        var reviews = await reviewsCall;
+
+        var warnings = new[] { catalog.Warning, orders.Warning, reviews.Warning }
+            .Where(w => !string.IsNullOrWhiteSpace(w))
+            .Select(w => w!)
+            .ToList();
+
+        var overview = new ProductOverviewDto
+        {
+            ProductId = productId,
+            Product = catalog.Data,
+            Orders = orders.Data,
+            Reviews = reviews.Data,
+            Warnings = warnings
+        };
+
+        if (warnings.Count == 0)
+        {
+            await cache.SetAsync(productId, overview, cancellationToken);
+        }
+        else
+        {
+            metrics.PartialResponse();
+            logger.LogInformation("Partial response for {ProductId}: {WarningCount} warnings, not cached", productId, warnings.Count);
+        }
+
+        return overview;
+    }
+
+    private async Task<ServiceCall<T>> CallAsync<T>(
+        string serviceName,
+        Func<CancellationToken, Task<T>> action,
+        CancellationToken cancellationToken)
+    {
+        var start = Stopwatch.GetTimestamp();
+
+        try
+        {
+            var data = await action(cancellationToken);
+            var ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            metrics.Call(serviceName, "success", ms);
+            logger.LogInformation("{ServiceName} gRPC call completed in {ElapsedMilliseconds} ms", serviceName, ms);
+            return new ServiceCall<T>(data, null);
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (RpcException ex) when (ex.StatusCode == StatusCode.Cancelled && cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (RpcException ex)
+        {
+            var ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            var circuitOpen = ex.Status.DebugException is BrokenCircuitException;
+            var timeout = ex.StatusCode == StatusCode.DeadlineExceeded || ex.Status.DebugException is TimeoutRejectedException;
+
+            var result = circuitOpen ? "circuit_open"
+                : timeout ? "timeout"
+                : ex.StatusCode switch
+                {
+                    StatusCode.NotFound => "not_found",
+                    StatusCode.Unavailable => "unavailable",
+                    _ => "error"
+                };
+            metrics.Call(serviceName, result, ms);
+
+            logger.LogWarning(
+                ex, "{ServiceName} gRPC call failed with {GrpcStatus} ({Result}) in {ElapsedMilliseconds} ms",
+                serviceName, ex.StatusCode, result, ms);
+
+            var warning = result switch
+            {
+                "circuit_open" => $"Сервіс {serviceName} тимчасово вимкнено (circuit breaker), повторіть пізніше.",
+                "not_found" => $"Сервіс {serviceName}: дані не знайдено.",
+                "timeout" or "unavailable" => $"Сервіс {serviceName} недоступний.",
+                _ => $"Сервіс {serviceName} повернув помилку ({ex.StatusCode})."
+            };
+            return new ServiceCall<T>(default, warning);
+        }
+        catch (Exception ex)
+        {
+            var ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            metrics.Call(serviceName, "error", ms);
+            logger.LogWarning(ex, "{ServiceName} call failed in {ElapsedMilliseconds} ms", serviceName, ms);
+            return new ServiceCall<T>(default, $"Сервіс {serviceName} недоступний.");
+        }
+    }
+}
+=================== FILE: ./Platform.Aggregator/Aggregation/ProductOverviewCache.cs ===================
+using System.Text.Json;
+using Microsoft.Extensions.Caching.Distributed;
+using Platform.Aggregator.Contracts;
+using Platform.Aggregator.Json;
+using Platform.ServiceDefaults.Caching;
+
+namespace Platform.Aggregator.Aggregation;
+
+public sealed class ProductOverviewCache(IDistributedCache cache, ILogger<ProductOverviewCache> logger)
+{
+    private static readonly TimeSpan Ttl = TimeSpan.FromSeconds(45);
+
+    private static string Key(Guid productId) => $"aggregator:product-overview:{productId}";
+
+    public async Task<ProductOverviewDto?> TryGetAsync(Guid productId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var bytes = await cache.GetAsync(Key(productId), cancellationToken);
+            if (bytes is not null)
+            {
+                CacheMetrics.Hit("L2", "aggregator");
+                logger.LogInformation("Aggregator cache HIT {CacheKey}", Key(productId));
+                return JsonSerializer.Deserialize<ProductOverviewDto>(bytes, AggregatorJson.Deserializer);
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Aggregator cache read failed for {CacheKey}", Key(productId));
+        }
+
+        CacheMetrics.Miss("L2", "aggregator");
+        logger.LogInformation("Aggregator cache MISS {CacheKey}", Key(productId));
+        return null;
+    }
+
+    public async Task SetAsync(Guid productId, ProductOverviewDto overview, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await cache.SetAsync(
+                Key(productId),
+                JsonSerializer.SerializeToUtf8Bytes(overview, AggregatorJson.Deserializer),
+                new DistributedCacheEntryOptions { AbsoluteExpirationRelativeToNow = Ttl },
+                cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Aggregator cache write failed for {CacheKey}", Key(productId));
+        }
+    }
+}
+=================== FILE: ./Platform.Aggregator/Clients/GrpcServiceClients.cs ===================
+using System.Globalization;
+using Catalog.Api.Protos;
+using Orders.Api.Protos;
+using Platform.Aggregator.Contracts;
+using Reviews.WebApi.Protos;
+using Platform.Aggregator.Resilience;
+
+namespace Platform.Aggregator.Clients;
+
+internal static class GrpcDefaults
+{
+    public static DateTime Deadline(TimeSpan timeout) => DateTime.UtcNow.Add(timeout);
+}
+
+public sealed class CatalogServiceClient(CatalogGrpc.CatalogGrpcClient grpc)
+{
+    public async Task<CatalogProductDto> GetProductAsync(Guid productId, CancellationToken cancellationToken)
+    {
+        var p = await grpc.GetProductAsync(
+            new GetProductRequest { ProductId = productId.ToString() },
+            deadline: GrpcDefaults.Deadline(ResilienceProfiles.Catalog.GrpcDeadline),
+            cancellationToken: cancellationToken);
+
+        return new CatalogProductDto
+        {
+            ProductId = Guid.Parse(p.ProductId),
+            GameSystemName = p.HasGameSystemName ? p.GameSystemName : null,
+            Sku = p.Sku,
+            Name = p.Name,
+            Description = p.Description,
+            ProductType = p.ProductType,
+            UnitPrice = decimal.Parse(p.UnitPrice, CultureInfo.InvariantCulture),
+            StockQuantity = p.StockQuantity,
+            IsActive = p.IsActive
+        };
+    }
+}
+
+public sealed class OrdersServiceClient(OrdersGrpc.OrdersGrpcClient grpc)
+{
+    public async Task<IReadOnlyList<PurchasedOrderDto>> GetOrdersByProductAsync(
+        Guid productId, CancellationToken cancellationToken)
+    {
+        var reply = await grpc.ListOrdersByProductAsync(
+            new ListOrdersByProductRequest { ProductId = productId.ToString() },
+            deadline: GrpcDefaults.Deadline(ResilienceProfiles.Orders.GrpcDeadline),
+            cancellationToken: cancellationToken);
+
+        var id = productId.ToString();
+        return reply.Orders
+            .Select(order => (order, line: order.Lines.First(l => l.ProductId == id)))
+            .Select(x => new PurchasedOrderDto
+            {
+                OrderId = Guid.Parse(x.order.OrderId),
+                Status = x.order.Status,
+                ProductNameSnapshot = x.line.ProductNameSnapshot,
+                Quantity = (short)x.line.Quantity,
+                UnitPriceSnapshot = decimal.Parse(x.line.UnitPriceSnapshot, CultureInfo.InvariantCulture)
+            })
+            .ToArray();
+    }
+}
+
+public sealed class ReviewsServiceClient(ReviewsGrpc.ReviewsGrpcClient grpc)
+{
+    public async Task<IReadOnlyList<ProductReviewDto>> GetByProductAsync(
+        Guid productId, CancellationToken cancellationToken)
+    {
+        var reply = await grpc.ListReviewsByProductAsync(
+            new ListReviewsByProductRequest { ProductId = productId.ToString(), Page = 1, PageSize = 20 },
+            deadline: GrpcDefaults.Deadline(ResilienceProfiles.Reviews.GrpcDeadline),
+            cancellationToken: cancellationToken);
+
+        return reply.Items.Select(r => new ProductReviewDto
+        {
+            Id = r.Id,
+            ProductName = r.HasProductName ? r.ProductName : null,
+            AuthorHandle = r.AuthorHandle,
+            Rating = r.Rating,
+            Body = r.Body
+        }).ToArray();
+    }
+}
+=================== FILE: ./Platform.Aggregator/Clients/ServiceCall.cs ===================
+namespace Platform.Aggregator.Clients;
+
+public sealed record ServiceCall<T>(T? Data, string? Warning);
+
+=================== FILE: ./Platform.Aggregator/Contracts/ProductOverviewDto.cs ===================
+namespace Platform.Aggregator.Contracts;
+
+public sealed class ProductOverviewDto
+{
+    public Guid ProductId { get; init; }
+
+    public CatalogProductDto? Product { get; init; }
+
+    public IReadOnlyList<PurchasedOrderDto>? Orders { get; init; }
+
+    public IReadOnlyList<ProductReviewDto>? Reviews { get; init; }
+
+    public IReadOnlyList<string> Warnings { get; init; } = [];
+}
+
+public sealed class CatalogProductDto
+{
+    public Guid ProductId { get; set; }
+
+    public string? GameSystemName { get; set; }
+
+    public string Sku { get; set; } = string.Empty;
+
+    public string Name { get; set; } = string.Empty;
+
+    public string Description { get; set; } = string.Empty;
+
+    public string ProductType { get; set; } = string.Empty;
+
+    public decimal UnitPrice { get; set; }
+
+    public int StockQuantity { get; set; }
+
+    public bool IsActive { get; set; }
+}
+
+public sealed class OrderLineDto
+{
+    public Guid ProductId { get; set; }
+
+    public string ProductNameSnapshot { get; set; } = string.Empty;
+
+    public short Quantity { get; set; }
+
+    public decimal UnitPriceSnapshot { get; set; }
+}
+
+public sealed class OrderDto
+{
+    public Guid OrderId { get; set; }
+
+    public string Status { get; set; } = string.Empty;
+
+    public IReadOnlyList<OrderLineDto> Lines { get; set; } = [];
+}
+
+public sealed class PurchasedOrderDto
+{
+    public Guid OrderId { get; init; }
+
+    public string Status { get; init; } = string.Empty;
+
+    public string ProductNameSnapshot { get; init; } = string.Empty;
+
+    public short Quantity { get; init; }
+
+    public decimal UnitPriceSnapshot { get; init; }
+}
+
+public sealed class ReviewPageDto
+{
+    public IReadOnlyList<ProductReviewDto> Items { get; set; } = [];
+}
+
+public sealed class ProductReviewDto
+{
+    public string Id { get; set; } = string.Empty;
+
+    public string? ProductName { get; set; }
+
+    public string AuthorHandle { get; set; } = string.Empty;
+
+    public int Rating { get; set; }
+
+    public string Body { get; set; } = string.Empty;
+}
+
+=================== FILE: ./Platform.Aggregator/HealthChecks/GrpcDependencyHealthCheck.cs ===================
+using Grpc.Core;
+using Grpc.Health.V1;
+using Grpc.Net.ClientFactory;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+
+namespace Platform.Aggregator.HealthChecks;
+
+public sealed class GrpcDependencyHealthCheck(
+    GrpcClientFactory factory,
+    ILogger<GrpcDependencyHealthCheck> logger,
+    string service) : IHealthCheck
+{
+    public async Task<HealthCheckResult> CheckHealthAsync(
+        HealthCheckContext context, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var client = factory.CreateClient<Health.HealthClient>($"health-{service}");
+            var reply = await client.CheckAsync(
+                new HealthCheckRequest(),
+                deadline: DateTime.UtcNow.AddSeconds(2),
+                cancellationToken: cancellationToken);
+
+            return reply.Status == HealthCheckResponse.Types.ServingStatus.Serving
+                ? HealthCheckResult.Healthy($"{service} is serving")
+                : new HealthCheckResult(context.Registration.FailureStatus, $"{service} status: {reply.Status}");
+        }
+        catch (RpcException ex)
+        {
+            logger.LogWarning(ex, "{Service} health check failed with {Status}", service, ex.StatusCode);
+            return new HealthCheckResult(context.Registration.FailureStatus, $"{service} is unavailable", ex);
+        }
+    }
+}
+=================== FILE: ./Platform.Aggregator/Json/AggregatorJson.cs ===================
+using System.Text.Json;
+
+namespace Platform.Aggregator.Json;
+
+internal static class AggregatorJson
+{
+    public static readonly JsonSerializerOptions Deserializer = new(JsonSerializerDefaults.Web);
+}
+
+=================== FILE: ./Platform.Aggregator/Metrics/AggregatorMetrics.cs ===================
+using System.Diagnostics.Metrics;
+
+namespace Platform.Aggregator.Metrics;
+
+public sealed class AggregatorMetrics
+{
+    public const string MeterName = "Platform.Aggregator";
+
+    private readonly Counter<long> _calls;
+    private readonly Counter<long> _partial;
+    private readonly Histogram<double> _duration;
+
+    public AggregatorMetrics(IMeterFactory meterFactory)
+    {
+        var meter = meterFactory.Create(MeterName);
+        _calls = meter.CreateCounter<long>("aggregator.downstream.calls", "{call}", "Calls from aggregator to downstream services");
+        _partial = meter.CreateCounter<long>("aggregator.partial_responses", "{response}", "Responses returned with warnings");
+        _duration = meter.CreateHistogram<double>("aggregator.operation.duration", "ms", "Downstream call duration");
+    }
+
+    public void Call(string service, string result, double ms)
+    {
+        _calls.Add(1,
+            new KeyValuePair<string, object?>("downstream.service", service),
+            new KeyValuePair<string, object?>("result", result));
+        _duration.Record(ms,
+            new KeyValuePair<string, object?>("downstream.service", service),
+            new KeyValuePair<string, object?>("status", result == "success" ? "success" : "failure"));
+    }
+
+    public void PartialResponse() => _partial.Add(1);
+}
+=================== FILE: ./Platform.Aggregator/Platform.Aggregator.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>$(NoWarn);EXTEXP0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis.DistributedCaching" Version="9.5.2" />
+    <PackageReference Include="Google.Protobuf" Version="3.31.1" />
+    <PackageReference Include="Grpc.HealthCheck" Version="2.71.0" />
+    <PackageReference Include="Grpc.Net.ClientFactory" Version="2.71.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.72.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="9.5.2" />
+  </ItemGroup>
+  <ItemGroup>
+  <Protobuf Include="..\Services\Catalog\Catalog.Api\Protos\catalog.proto" GrpcServices="Client" Link="Protos\catalog.proto" />
+  <Protobuf Include="..\Services\Orders\Orders.Api\Protos\orders.proto" GrpcServices="Client" Link="Protos\orders.proto" />
+  <Protobuf Include="..\Services\Reviews\Reviews.WebApi\Protos\reviews.proto" GrpcServices="Client" Link="Protos\reviews.proto" />
+</ItemGroup>
+</Project>
+
+=================== FILE: ./Platform.Aggregator/Program.cs ===================
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Catalog.Api.Protos;
+using Grpc.Health.V1;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Orders.Api.Protos;
+using Platform.Aggregator.Aggregation;
+using Platform.Aggregator.Clients;
+using Platform.Aggregator.HealthChecks;
+using Platform.Aggregator.Metrics;
+using Platform.Aggregator.Resilience;
+using Platform.ServiceDefaults;
+using Platform.ServiceDefaults.Caching;
+using Reviews.WebApi.Protos;
+using Serilog;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
+builder.Services.AddServiceDiscovery();
+builder.AddRedisDistributedCache("redis",
+    configureSettings: s => s.DisableHealthChecks = true,   
+    configureOptions: RedisDefaults.FailFast);
+
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    options.SerializerOptions.PropertyNameCaseInsensitive = true;
+    options.SerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+});
+
+builder.Services.AddGrpcClient<CatalogGrpc.CatalogGrpcClient>(o => o.Address = new Uri("https://_grpc.catalog-api"))
+    .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Catalog.ToGrpcServiceConfig())
+    .AddProfileResilience(ResilienceProfiles.Catalog)
+    .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddServiceDiscovery();
+
+builder.Services.AddGrpcClient<OrdersGrpc.OrdersGrpcClient>(o => o.Address = new Uri("https://_grpc.orders-api"))
+    .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Orders.ToGrpcServiceConfig())
+    .AddProfileResilience(ResilienceProfiles.Orders)
+    .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddServiceDiscovery();
+
+builder.Services.AddGrpcClient<ReviewsGrpc.ReviewsGrpcClient>(o => o.Address = new Uri("https://_grpc.reviews-api"))
+    .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Reviews.ToGrpcServiceConfig())
+    .AddProfileResilience(ResilienceProfiles.Reviews)
+    .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddServiceDiscovery();
+
+foreach (var service in new[] { "catalog-api", "orders-api", "reviews-api" })
+{
+    builder.Services.AddGrpcClient<Health.HealthClient>($"health-{service}", o => o.Address = new Uri($"https://_grpc.{service}"))
+        .RemoveAllResilienceHandlers()
+        .AddServiceDiscovery();
+}
+
+var readyTags = new[] { "grpc", "downstream", "ready" };
+builder.Services.AddHealthChecks()
+    .AddRedisCacheHealthCheck(builder.Configuration)
+    .AddTypeActivatedCheck<GrpcDependencyHealthCheck>("catalog-api", HealthStatus.Unhealthy, readyTags, "catalog-api")
+    .AddTypeActivatedCheck<GrpcDependencyHealthCheck>("orders-api", HealthStatus.Degraded, readyTags, "orders-api")
+    .AddTypeActivatedCheck<GrpcDependencyHealthCheck>("reviews-api", HealthStatus.Degraded, readyTags, "reviews-api");
+
+builder.Services.AddSingleton<AggregatorMetrics>();
+builder.Services.AddScoped<CatalogServiceClient>();
+builder.Services.AddScoped<OrdersServiceClient>();
+builder.Services.AddScoped<ReviewsServiceClient>();
+builder.Services.AddSingleton<ProductOverviewCache>();
+builder.Services.AddScoped<ProductOverviewAggregator>();
+
+var app = builder.Build();
+
+ResilienceLog.Factory = app.Services.GetRequiredService<ILoggerFactory>();
+
+app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseSerilogRequestLogging();
+
+app.MapGet("/", () => Results.Ok(new { service = "aggregator" }));
+
+app.MapGet("/products/{productId:guid}", async (
+    Guid productId,
+    ProductOverviewAggregator aggregator,
+    CancellationToken cancellationToken) =>
+{
+    var overview = await aggregator.GetAsync(productId, cancellationToken);
+    return Results.Ok(overview);
+});
+
+app.MapDefaultEndpoints();
+
+app.Run();
+=================== FILE: ./Platform.Aggregator/Resilience/ResilienceProfiles.cs ===================
+using Grpc.Core;
+using Grpc.Net.Client.Configuration;
+using Microsoft.Extensions.Http.Resilience;
+using Microsoft.Extensions.Logging.Abstractions;
+using Polly;
+
+namespace Platform.Aggregator.Resilience;
+
+public sealed record ResilienceProfile(
+    string Name,
+    int HttpRetries, TimeSpan HttpRetryDelay,
+    double FailureRatio, int MinimumThroughput, TimeSpan SamplingDuration, TimeSpan BreakDuration,
+    TimeSpan AttemptTimeout, TimeSpan TotalTimeout,
+    int GrpcMaxAttempts, TimeSpan GrpcInitialBackoff, TimeSpan GrpcMaxBackoff,
+    TimeSpan GrpcDeadline);
+
+public static class ResilienceProfiles
+{
+    public static readonly ResilienceProfile Catalog = new("catalog-api",
+        HttpRetries: 5, HttpRetryDelay: TimeSpan.FromMilliseconds(300),
+        FailureRatio: 0.3, MinimumThroughput: 5,
+        SamplingDuration: TimeSpan.FromSeconds(30), BreakDuration: TimeSpan.FromSeconds(10),
+        AttemptTimeout: TimeSpan.FromSeconds(3), TotalTimeout: TimeSpan.FromSeconds(20),
+        GrpcMaxAttempts: 4, GrpcInitialBackoff: TimeSpan.FromMilliseconds(200), GrpcMaxBackoff: TimeSpan.FromSeconds(2),
+        GrpcDeadline: TimeSpan.FromSeconds(10));
+
+    public static readonly ResilienceProfile Orders = new("orders-api",
+        HttpRetries: 3, HttpRetryDelay: TimeSpan.FromMilliseconds(500),
+        FailureRatio: 0.5, MinimumThroughput: 5,
+        SamplingDuration: TimeSpan.FromSeconds(30), BreakDuration: TimeSpan.FromSeconds(15),
+        AttemptTimeout: TimeSpan.FromSeconds(3), TotalTimeout: TimeSpan.FromSeconds(12),
+        GrpcMaxAttempts: 3, GrpcInitialBackoff: TimeSpan.FromMilliseconds(300), GrpcMaxBackoff: TimeSpan.FromSeconds(2),
+        GrpcDeadline: TimeSpan.FromSeconds(6));
+
+    public static readonly ResilienceProfile Reviews = new("reviews-api",
+        HttpRetries: 1, HttpRetryDelay: TimeSpan.FromMilliseconds(300),
+        FailureRatio: 0.7, MinimumThroughput: 5,
+        SamplingDuration: TimeSpan.FromSeconds(30), BreakDuration: TimeSpan.FromSeconds(20),
+        AttemptTimeout: TimeSpan.FromSeconds(2), TotalTimeout: TimeSpan.FromSeconds(5),
+        GrpcMaxAttempts: 2, GrpcInitialBackoff: TimeSpan.FromMilliseconds(200), GrpcMaxBackoff: TimeSpan.FromSeconds(1),
+        GrpcDeadline: TimeSpan.FromSeconds(3));
+}
+
+public static class ResilienceLog
+{
+    public static ILoggerFactory? Factory { get; set; }
+
+    public static ILogger For(string name) =>
+        (Factory ?? NullLoggerFactory.Instance).CreateLogger($"Resilience.{name}");
+}
+
+public static class ResilienceExtensions
+{
+    public static IHttpClientBuilder AddProfileResilience(this IHttpClientBuilder builder, ResilienceProfile p)
+    {
+        builder.RemoveAllResilienceHandlers();
+        builder.AddStandardResilienceHandler(o =>
+        {
+            o.Retry.MaxRetryAttempts = p.HttpRetries;
+            o.Retry.Delay = p.HttpRetryDelay;
+            o.Retry.BackoffType = DelayBackoffType.Exponential;
+            o.Retry.UseJitter = true;
+
+            o.CircuitBreaker.FailureRatio = p.FailureRatio;
+            o.CircuitBreaker.MinimumThroughput = p.MinimumThroughput;
+            o.CircuitBreaker.SamplingDuration = p.SamplingDuration; 
+            o.CircuitBreaker.BreakDuration = p.BreakDuration;
+            o.CircuitBreaker.OnOpened = args =>
+            {
+                ResilienceLog.For(p.Name).LogError(
+                    "Circuit OPENED for {Service}, break {BreakDuration}", p.Name, args.BreakDuration);
+                return ValueTask.CompletedTask;
+            };
+            o.CircuitBreaker.OnHalfOpened = _ =>
+            {
+                ResilienceLog.For(p.Name).LogInformation("Circuit HALF-OPEN for {Service}", p.Name);
+                return ValueTask.CompletedTask;
+            };
+            o.CircuitBreaker.OnClosed = _ =>
+            {
+                ResilienceLog.For(p.Name).LogInformation("Circuit CLOSED for {Service}", p.Name);
+                return ValueTask.CompletedTask;
+            };
+
+            o.AttemptTimeout.Timeout = p.AttemptTimeout;
+            o.TotalRequestTimeout.Timeout = p.TotalTimeout;
+        });
+        return builder;
+    }
+
+    public static ServiceConfig ToGrpcServiceConfig(this ResilienceProfile p) => new()
+    {
+        MethodConfigs =
+        {
+            new MethodConfig
+            {
+                Names = { MethodName.Default },
+                RetryPolicy = new RetryPolicy
+                {
+                    MaxAttempts = p.GrpcMaxAttempts,
+                    InitialBackoff = p.GrpcInitialBackoff,
+                    MaxBackoff = p.GrpcMaxBackoff,
+                    BackoffMultiplier = 2,
+                    RetryableStatusCodes = { StatusCode.Unavailable }
+                }
+            }
+        }
+    };
+}
+=================== FILE: ./Services/Orders/Orders.Api/appsettings.json ===================
+{
+  "ConnectionStrings": {
+    "RpgOrdersDb": "Server=localhost;Database=RpgOrdersDb;Integrated Security=True;TrustServerCertificate=True;Encrypt=True"
+  },
+  "Logging": { "LogLevel": { "Default": "Information", "Microsoft.AspNetCore": "Warning" } },
+  "AllowedHosts": "*"
+}
+
+=================== FILE: ./Services/Orders/Orders.Api/Orders.Api.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net9.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><UserSecretsId>orders-api-dev</UserSecretsId></PropertyGroup>
+  <ItemGroup><PackageReference Include="Aspire.StackExchange.Redis.DistributedCaching" Version="9.5.2" /><PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="9.0.0" /><PackageReference Include="Grpc.AspNetCore" Version="2.71.0" /><PackageReference Include="Grpc.AspNetCore.HealthChecks" Version="2.71.0" /><ProjectReference Include="..\Orders.Bll\Orders.Bll.csproj" /><ProjectReference Include="..\Orders.Dal\Orders.Dal.csproj" /><ProjectReference Include="..\..\..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" /><PackageReference Include="AutoMapper" Version="15.1.1" /><PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" /></ItemGroup>
+  <ItemGroup>
+  <Protobuf Include="Protos\orders.proto" GrpcServices="Server" />
+</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform.EventBus\Platform.EventBus.csproj" />
+  </ItemGroup>
+</Project>
+
+=================== FILE: ./Services/Orders/Orders.Api/Program.cs ===================
+using AutoMapper;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Orders.Bll;
+using Orders.Dal;
+using Orders.Domain;
+using Platform.ServiceDefaults;
+using Orders.Api.GrpcServices;
+using Orders.Bll.Caching;
+using Platform.ServiceDefaults.Caching;
+using Platform.ServiceDefaults.Rpc;
+using Orders.Api.HealthChecks;
+using Orders.Api.Metrics;
+using Orders.Api.IntegrationEvents;
+using Platform.EventBus;
+
+var builder=WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddScoped<ProductSyncHandler>();
+builder.Services.AddHostedService<CatalogEventsConsumer>();
+builder.Services.AddOrdersHealthChecks(builder.Configuration);
+builder.Services.AddLogging();
+builder.Services.AddOrdersDal(builder.Configuration);
+builder.Services.AddScoped<ICustomerService,CustomerService>(); builder.Services.AddScoped<IProductService,ProductService>(); builder.AddRedisDistributedCache("redis",
+    configureSettings: s => s.DisableHealthChecks = true,
+    configureOptions: RedisDefaults.FailFast);
+builder.Services.AddTieredCache();
+builder.Services.AddScoped<OrderService>();
+builder.Services.AddSingleton<OrderMetrics>();
+builder.Services.AddScoped<IOrderService>(sp => new MeteredOrderService(
+    new CachedOrderService(sp.GetRequiredService<OrderService>(), sp.GetRequiredService<ITieredCache>()),
+    sp.GetRequiredService<OrderMetrics>()));
+builder.Services.AddGrpc(options => options.Interceptors.Add<GrpcLoggingInterceptor>());
+builder.Services.AddAutoMapper(_=>{},typeof(MappingProfile));
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(options=>options.InvalidModelStateResponseFactory=context=>
+{
+    var problem=new ValidationProblemDetails(context.ModelState){Status=StatusCodes.Status400BadRequest,Title="Request validation failed."};
+    return new BadRequestObjectResult(problem);
+});
+builder.Services.AddEndpointsApiExplorer(); builder.Services.AddSwaggerGen(); builder.Services.AddProblemDetails(); builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+var app=builder.Build();
+if(app.Configuration.GetValue("Database:InitializeOnStartup",true))
+{
+    await using var scope=app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<IDatabaseInitializer>().InitializeAsync();
+}
+app.UseExceptionHandler(); app.UseSwagger(); app.UseSwaggerUI(); app.MapGrpcService<OrdersGrpcService>(); app.MapControllers(); app.MapGrpcHealthChecksService(); app.MapDefaultEndpoints(); app.Run();
+
+public sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails,ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
+{
+    public async ValueTask<bool> TryHandleAsync(HttpContext context,Exception exception,CancellationToken cancellationToken)
+    {
+        var (status,title,detail)=exception switch
+        {
+            EntityNotFoundException e=>(404,"Resource not found",e.Message),
+            BusinessConflictException e=>(409,"Business conflict",e.Message),
+            DomainValidationException e=>(400,"Validation failed",e.Message),
+            _=>(500,"Unexpected server error","An unexpected error occurred.")
+        };
+        if(status>=500)logger.LogError(exception,"Unhandled error for {Path}",context.Request.Path); else logger.LogInformation(exception,"Request rejected with {StatusCode}",status);
+        context.Response.StatusCode=status;
+        return await problemDetails.TryWriteAsync(new ProblemDetailsContext{HttpContext=context,ProblemDetails=new ProblemDetails{Status=status,Title=title,Detail=detail,Instance=context.Request.Path},Exception=exception});
+    }
+}
+
+=================== FILE: ./Services/Orders/Orders.Api/Controllers/CustomersController.cs ===================
+using Microsoft.AspNetCore.Mvc;
+using Orders.Bll;
+
+namespace Orders.Api.Controllers;
+
+[ApiController,Route("api/orders/customers")]
+public sealed class CustomersController(ICustomerService service) : ControllerBase
+{
+    [HttpGet] public async Task<ActionResult<IReadOnlyList<CustomerDto>>> GetAll(CancellationToken ct)=>Ok(await service.GetAllAsync(ct));
+    [HttpGet("{id:guid}")] public async Task<ActionResult<CustomerDto>> Get(Guid id,CancellationToken ct)=>Ok(await service.GetAsync(id,ct));
+    [HttpPost] public async Task<ActionResult<CustomerDto>> Create([FromBody]CustomerWriteDto dto,CancellationToken ct){var created=await service.CreateAsync(dto,ct);return CreatedAtAction(nameof(Get),new{id=created.CustomerId},created);}
+    [HttpPut("{id:guid}")] public async Task<ActionResult<CustomerDto>> Update(Guid id,[FromBody]CustomerWriteDto dto,CancellationToken ct)=>Ok(await service.UpdateAsync(id,dto,ct));
+    [HttpDelete("{id:guid}")] public async Task<IActionResult> Delete(Guid id,CancellationToken ct){await service.DeleteAsync(id,ct);return NoContent();}
+}
+
+=================== FILE: ./Services/Orders/Orders.Api/Controllers/OrdersController.cs ===================
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Orders.Bll;
+using Platform.ServiceDefaults;
+
+namespace Orders.Api.Controllers;
+
+[ApiController, Route("api/orders")]
+public sealed class OrdersController(
+    IOrderService service,
+    ILogger<OrdersController> logger) : ControllerBase
+{
+    [HttpGet]
+    public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetAll(CancellationToken ct)
+        => Ok(await service.GetAllAsync(ct));
+
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<OrderDto>> Get(Guid id, CancellationToken ct)
+        => Ok(await service.GetAsync(id, ct));
+
+    [HttpPost]
+    public async Task<ActionResult<OrderDto>> Create(
+        [FromBody] CreateOrderDto dto,
+        CancellationToken ct)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Order.Create");
+
+        var created = await service.CreateAsync(dto, ct);
+
+        activity?.SetTag("OrderId", created.OrderId);
+        activity?.SetTag("Status", created.Status);
+
+        logger.LogInformation(
+            "Order created. {OrderId} {Status}",
+            created.OrderId,
+            created.Status);
+
+        return CreatedAtAction(nameof(Get), new { id = created.OrderId }, created);
+    }
+
+    [HttpPatch("{id:guid}/status")]
+    public async Task<ActionResult<OrderDto>> ChangeStatus(
+        Guid id,
+        [FromBody] UpdateOrderStatusDto dto,
+        CancellationToken ct)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Order.ChangeStatus");
+
+        var updated = await service.ChangeStatusAsync(id, dto, ct);
+
+        activity?.SetTag("OrderId", updated.OrderId);
+        activity?.SetTag("Status", updated.Status);
+
+        logger.LogInformation(
+            "Order status changed. {OrderId} {Status}",
+            updated.OrderId,
+            updated.Status);
+
+        return Ok(updated);
+    }
+
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Order.Delete");
+
+        await service.DeleteAsync(id, ct);
+
+        activity?.SetTag("OrderId", id);
+        activity?.SetTag("Status", "Deleted");
+
+        logger.LogInformation(
+            "Order deleted. {OrderId} {Status}",
+            id,
+            "Deleted");
+
+        return NoContent();
+    }
+}
+=================== FILE: ./Services/Orders/Orders.Api/Controllers/ProductsController.cs ===================
+using Microsoft.AspNetCore.Mvc;
+using Orders.Bll;
+
+namespace Orders.Api.Controllers;
+
+[ApiController,Route("api/orders/products")]
+public sealed class ProductsController(IProductService service) : ControllerBase
+{
+    [HttpGet] public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAll(CancellationToken ct)=>Ok(await service.GetAllAsync(ct));
+    [HttpGet("{id:guid}")] public async Task<ActionResult<ProductDto>> Get(Guid id,CancellationToken ct)=>Ok(await service.GetAsync(id,ct));
+    [HttpPost] public async Task<ActionResult<ProductDto>> Create([FromBody]ProductWriteDto dto,CancellationToken ct){var created=await service.CreateAsync(dto,ct);return CreatedAtAction(nameof(Get),new{id=created.ProductId},created);}
+    [HttpPut("{id:guid}")] public async Task<ActionResult<ProductDto>> Update(Guid id,[FromBody]ProductWriteDto dto,CancellationToken ct)=>Ok(await service.UpdateAsync(id,dto,ct));
+    [HttpDelete("{id:guid}")] public async Task<IActionResult> Delete(Guid id,CancellationToken ct){await service.DeleteAsync(id,ct);return NoContent();}
+}
+
+=================== FILE: ./Services/Catalog/Catalog.Api/appsettings.json ===================
+{
+  "ConnectionStrings": {
+    "CatalogDb": "Server=localhost;Database=RpgCatalogDb;Integrated Security=True;Encrypt=True;TrustServerCertificate=True"
+  },
+  "Database": {
+    "InitializeOnStartup": true
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.EntityFrameworkCore.Database.Command": "Information"
+      }
+    },
+    "Enrich": [ "FromLogContext" ],
+    "Properties": {
+      "Application": "Catalog.Api"
+    },
+    "WriteTo": [
+      { "Name": "Console" }
+    ]
+  }
+}
+
+=================== FILE: ./Services/Catalog/Catalog.Api/Catalog.Api.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis.DistributedCaching" Version="9.5.2" />
+    <PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="9.0.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+    <PackageReference Include="Grpc.AspNetCore.HealthChecks" Version="2.71.0" />
+    <ProjectReference Include="..\Catalog.Bll\Catalog.Bll.csproj" />
+    <ProjectReference Include="..\..\..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Settings.Configuration" Version="10.0.1" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+  </ItemGroup>
+  <ItemGroup>
+  <Protobuf Include="Protos\catalog.proto" GrpcServices="Server" />
+</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform.EventBus\Platform.EventBus.csproj" />
+  </ItemGroup>
+</Project>
+
+=================== FILE: ./Services/Catalog/Catalog.Api/Program.cs ===================
+using Catalog.Bll;
+using Catalog.Bll.Contracts;
+using Catalog.Bll.Services;
+using Catalog.Bll.Validation;
+using Catalog.Domain;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Serilog;
+using Serilog.Events;
+using Platform.ServiceDefaults;
+using Catalog.Api.GrpcServices;
+using Platform.ServiceDefaults.Rpc;
+using Catalog.Api.HealthChecks;
+using Catalog.Api.Metrics;
+using Catalog.Bll.Caching;
+using Platform.ServiceDefaults.Caching;
+using Platform.EventBus;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
+builder.AddRedisDistributedCache("redis",
+    configureSettings: s => s.DisableHealthChecks = true,
+    configureOptions: RedisDefaults.FailFast);
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddEventBusPublisher();
+builder.Services.AddGrpc(options => options.Interceptors.Add<GrpcLoggingInterceptor>());
+builder.Host.UseSerilog((context, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .Enrich.FromLogContext()
+    .Enrich.WithProperty("Application", "Catalog.Api")
+    .MinimumLevel.Override("Microsoft.EntityFrameworkCore.Database.Command", LogEventLevel.Information));
+var connectionString = Environment.GetEnvironmentVariable("CATALOG_DB_CONNECTION")
+    ?? builder.Configuration.GetConnectionString("CatalogDb")
+    ?? throw new InvalidOperationException("ConnectionStrings:CatalogDb is missing.");
+builder.Services.AddCatalogBll(connectionString);
+builder.Services.AddSingleton<CatalogMetrics>();
+builder.Services.AddScoped<IProductService>(sp => new MeteredProductService(
+    new CachedProductService(sp.GetRequiredService<ProductService>(), sp.GetRequiredService<ITieredCache>()),
+    sp.GetRequiredService<CatalogMetrics>()));
+builder.Services.AddCatalogHealthChecks(connectionString, builder.Configuration);
+builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
+{
+    options.InvalidModelStateResponseFactory = context =>
+    {
+        var problem = new ValidationProblemDetails(context.ModelState)
+        {
+            Status = StatusCodes.Status400BadRequest,
+            Title = "Request validation failed."
+        };
+        return new BadRequestObjectResult(problem);
+    };
+});
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<CatalogExceptionHandler>();
+
+var app = builder.Build();
+if (app.Configuration.GetValue("Database:InitializeOnStartup", true))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    await scope.ServiceProvider.GetRequiredService<ICatalogStartupInitializer>().InitializeAsync();
+}
+app.UseExceptionHandler();
+app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseSerilogRequestLogging();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapControllers();
+app.MapGrpcService<CatalogGrpcService>();
+app.MapGrpcHealthChecksService();
+app.MapDefaultEndpoints();
+app.Run();
+
+public sealed class CatalogExceptionHandler(IProblemDetailsService problemDetails, ILogger<CatalogExceptionHandler> logger)
+    : IExceptionHandler
+{
+    public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken cancellationToken)
+    {
+        if (exception is RequestValidationException validationException)
+        {
+            logger.LogInformation(exception, "Request validation failed for {Path}", context.Request.Path);
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+            return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+            {
+                HttpContext = context,
+                ProblemDetails = new ValidationProblemDetails(validationException.Errors.ToDictionary(
+                    error => error.Key, error => error.Value))
+                {
+                    Status = StatusCodes.Status400BadRequest,
+                    Title = "Request validation failed.",
+                    Instance = context.Request.Path
+                },
+                Exception = exception
+            });
+        }
+
+        var (status, title, detail) = exception switch
+        {
+            EntityNotFoundException e => (StatusCodes.Status404NotFound, "Resource not found", e.Message),
+            BusinessConflictException e => (StatusCodes.Status409Conflict, "Business conflict", e.Message),
+            DomainException e => (StatusCodes.Status409Conflict, "Domain conflict", e.Message),
+            _ => (StatusCodes.Status500InternalServerError, "Unexpected server error", "An unexpected error occurred.")
+        };
+
+        if (status >= StatusCodes.Status500InternalServerError)
+            logger.LogError(exception, "Unhandled Catalog API error for {Path}", context.Request.Path);
+        else
+            logger.LogInformation(exception, "Catalog API request rejected with {StatusCode}", status);
+
+        context.Response.StatusCode = status;
+        return await problemDetails.TryWriteAsync(new ProblemDetailsContext
+        {
+            HttpContext = context,
+            ProblemDetails = new ProblemDetails
+            {
+                Status = status,
+                Title = title,
+                Detail = detail,
+                Instance = context.Request.Path
+            },
+            Exception = exception
+        });
+    }
+}
+
+=================== FILE: ./Services/Catalog/Catalog.Api/Controllers/ProductsController.cs ===================
+using Catalog.Bll.Contracts;
+using Catalog.Bll.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Platform.ServiceDefaults;
+
+namespace Catalog.Api.Controllers;
+
+[ApiController]
+[Route("api/catalog/products")]
+public sealed class ProductsController(
+    IProductService productService,
+    ILogger<ProductsController> logger) : ControllerBase
+{
+    [HttpGet]
+    [ProducesResponseType(typeof(PagedResultDto<ProductDto>), StatusCodes.Status200OK)]
+    public async Task<ActionResult<PagedResultDto<ProductDto>>> GetAll(
+        [FromQuery] ProductQueryDto query,
+        CancellationToken cancellationToken)
+        => Ok(await productService.GetAllAsync(query, cancellationToken));
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<ProductDto>> GetById(
+        Guid id,
+        CancellationToken cancellationToken)
+        => Ok(await productService.GetByIdAsync(id, cancellationToken));
+
+    [HttpPost]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ProductDto>> Create(
+        CreateProductDto request,
+        CancellationToken cancellationToken)
+    {
+        using var activity =
+            BusinessTelemetry.Source.StartActivity("Catalog.Product.Create");
+
+        var created = await productService.CreateAsync(request, cancellationToken);
+
+        activity?.SetTag("ProductId", created.ProductId);
+        activity?.SetTag("Status", "Created");
+
+        logger.LogInformation(
+            "Catalog product created. {ProductId} {Status}",
+            created.ProductId,
+            "Created");
+
+        return CreatedAtAction(nameof(GetById), new { id = created.ProductId }, created);
+    }
+
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<ActionResult<ProductDto>> Update(
+        Guid id,
+        UpdateProductDto request,
+        CancellationToken cancellationToken)
+    {
+        using var activity =
+            BusinessTelemetry.Source.StartActivity("Catalog.Product.Update");
+
+        var updated = await productService.UpdateAsync(id, request, cancellationToken);
+
+        activity?.SetTag("ProductId", updated.ProductId);
+        activity?.SetTag("Status", "Updated");
+
+        logger.LogInformation(
+            "Catalog product updated. {ProductId} {Status}",
+            updated.ProductId,
+            "Updated");
+
+        return Ok(updated);
+    }
+
+    [HttpDelete("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> Delete(
+        Guid id,
+        CancellationToken cancellationToken)
+    {
+        using var activity =
+            BusinessTelemetry.Source.StartActivity("Catalog.Product.Delete");
+
+        await productService.DeleteAsync(id, cancellationToken);
+
+        activity?.SetTag("ProductId", id);
+        activity?.SetTag("Status", "Deleted");
+
+        logger.LogInformation(
+            "Catalog product deleted. {ProductId} {Status}",
+            id,
+            "Deleted");
+
+        return NoContent();
+    }
+}
+=================== FILE: ./Services/Reviews/Reviews.WebApi/appsettings.json ===================
+{
+  "MongoDb": {
+    "ConnectionString": "mongodb://localhost:27017/?maxPoolSize=50&serverSelectionTimeoutMS=5000",
+    "DatabaseName": "rpg_content",
+    "ReviewsCollectionName": "reviews"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+
+=================== FILE: ./Services/Reviews/Reviews.WebApi/Program.cs ===================
+using AutoMapper;
+using MediatR;
+using Platform.ServiceDefaults;
+using Platform.ServiceDefaults.Caching;
+using Platform.ServiceDefaults.Rpc;
+using Reviews.Application;
+using Reviews.Infrastructure;
+using Reviews.WebApi;
+using Reviews.WebApi.GrpcServices;
+using Reviews.WebApi.HealthChecks;
+using Reviews.WebApi.Metrics;
+using Platform.EventBus;
+using Reviews.WebApi.IntegrationEvents;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.AddServiceDefaults();
+builder.AddRabbitMQClient("messaging");
+builder.Services.AddScoped<ProductRenamedHandler>();
+builder.Services.AddHostedService<CatalogEventsConsumer>();
+builder.AddRedisDistributedCache("redis",
+    configureSettings: s => s.DisableHealthChecks = true,
+    configureOptions: RedisDefaults.FailFast);
+builder.Services.AddGrpc(options =>
+{
+    options.Interceptors.Add<GrpcLoggingInterceptor>();
+    if (builder.Environment.IsDevelopment())
+    {
+        options.Interceptors.Add<ChaosInterceptor>();
+    }
+});
+var reviewsConnectionString = builder.Configuration.GetConnectionString("ReviewsDb");
+if (!string.IsNullOrWhiteSpace(reviewsConnectionString))
+    builder.Configuration["MongoDb:ConnectionString"] = reviewsConnectionString;
+
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+builder.Services.AddAutoMapper(_ => { }, typeof(ReviewsMappingProfile));
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ReviewsExceptionHandler>();
+
+builder.Services.AddSingleton<ReviewsMetrics>();
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(MetricsBehavior<,>));
+
+builder.Services.AddReviewsApplication();
+builder.Services.AddReviewsInfrastructure(builder.Configuration);
+builder.Services.AddReviewsHealthChecks(builder.Configuration);
+
+var app = builder.Build();
+
+app.UseExceptionHandler();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.MapControllers();
+app.MapGrpcService<ReviewsGrpcService>();
+app.MapGrpcHealthChecksService();
+app.MapDefaultEndpoints();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapPost("/_chaos/delay/{ms:int}", (int ms) =>
+    {
+        ChaosState.DelayMs = ms;
+        return Results.Ok(new { delayMs = ms });
+    });
+}
+
+app.Run();
+=================== FILE: ./Services/Reviews/Reviews.WebApi/Reviews.WebApi.csproj ===================
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspire.StackExchange.Redis.DistributedCaching" Version="9.5.2" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.71.0" />
+    <PackageReference Include="Grpc.AspNetCore.HealthChecks" Version="2.71.0" />
+    <ProjectReference Include="..\Reviews.Application\Reviews.Application.csproj" />
+    <ProjectReference Include="..\Reviews.Infrastructure\Reviews.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
+    <PackageReference Include="AutoMapper" Version="15.1.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+  <ItemGroup>
+  <Protobuf Include="Protos\reviews.proto" GrpcServices="Server" />
+</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Platform.EventBus\Platform.EventBus.csproj" />
+  </ItemGroup>
+</Project>
+
+=================== FILE: ./Services/Reviews/Reviews.WebApi/Controllers/ReviewsController.cs ===================
+using AutoMapper;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using Platform.ServiceDefaults;
+using Reviews.Application.Common.Exceptions;
+using Reviews.Application.Common.Models;
+using Reviews.Application.Reviews.Commands.CreateReview;
+using Reviews.Application.Reviews.Commands.DeleteReview;
+using Reviews.Application.Reviews.Commands.UpdateReview;
+using Reviews.Application.Reviews.Queries.GetReviewById;
+using Reviews.Application.Reviews.Queries.GetReviewsList;
+using Reviews.WebApi.Contracts;
+
+namespace Reviews.WebApi.Controllers;
+
+[ApiController]
+[Route("api/reviews")]
+public sealed class ReviewsController(
+    ISender sender,
+    IMapper mapper,
+    ILogger<ReviewsController> logger) : ControllerBase
+{
+    [HttpGet]
+    [ProducesResponseType(typeof(PagedResult<ReviewResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<PagedResult<ReviewResponse>>> GetList(
+        [FromQuery] GetReviewsRequest request,
+        CancellationToken cancellationToken)
+    {
+        var query = mapper.Map<GetReviewsListQuery>(request);
+        var result = await sender.Send(query, cancellationToken);
+        return Ok(mapper.Map<PagedResult<ReviewResponse>>(result));
+    }
+
+    [HttpGet("{id}")]
+    [ProducesResponseType(typeof(ReviewResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<ReviewResponse>> GetById(
+        string id,
+        CancellationToken cancellationToken)
+    {
+        var query = mapper.Map<GetReviewByIdQuery>(id);
+        var review = await sender.Send(query, cancellationToken);
+
+        if (review is null)
+        {
+            throw new NotFoundException($"Review '{id}' was not found.");
+        }
+
+        return Ok(mapper.Map<ReviewResponse>(review));
+    }
+
+    [HttpPost]
+    [ProducesResponseType(typeof(ReviewResponse), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status503ServiceUnavailable)]
+    public async Task<ActionResult<ReviewResponse>> Create(
+        CreateReviewRequest request,
+        CancellationToken cancellationToken)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Reviews.Create");
+
+        var command = mapper.Map<CreateReviewCommand>(request);
+        var id = await sender.Send(command, cancellationToken);
+
+        var query = mapper.Map<GetReviewByIdQuery>(id.ToString());
+        var review = await sender.Send(query, cancellationToken);
+
+        if (review is null)
+        {
+            throw new InvalidOperationException("The created review could not be read back.");
+        }
+
+        var response = mapper.Map<ReviewResponse>(review);
+
+        activity?.SetTag("ReviewId", response.Id);
+        activity?.SetTag("Status", "Created");
+
+        logger.LogInformation(
+            "Review created. {ReviewId} {Status}",
+            response.Id,
+            "Created");
+
+        return CreatedAtAction(nameof(GetById), new { id = response.Id }, response);
+    }
+
+    [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status503ServiceUnavailable)]
+    public async Task<IActionResult> Update(
+        string id,
+        UpdateReviewRequest request,
+        CancellationToken cancellationToken)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Reviews.Update");
+
+        var command = mapper.Map<UpdateReviewCommand>(
+            request,
+            options => options.Items["Id"] = id);
+
+        await sender.Send(command, cancellationToken);
+
+        activity?.SetTag("ReviewId", id);
+        activity?.SetTag("Status", "Updated");
+
+        logger.LogInformation(
+            "Review updated. {ReviewId} {Status}",
+            id,
+            "Updated");
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status503ServiceUnavailable)]
+    public async Task<IActionResult> Delete(
+        string id,
+        [FromQuery] DeleteReviewRequest request,
+        CancellationToken cancellationToken)
+    {
+        using var activity = BusinessTelemetry.Source.StartActivity("Reviews.Delete");
+
+        var command = mapper.Map<DeleteReviewCommand>(
+            request,
+            options => options.Items["Id"] = id);
+
+        await sender.Send(command, cancellationToken);
+
+        activity?.SetTag("ReviewId", id);
+        activity?.SetTag("Status", "Deleted");
+
+        logger.LogInformation(
+            "Review deleted. {ReviewId} {Status}",
+            id,
+            "Deleted");
+
+        return NoContent();
+    }
+}
+=================== FILE: README.md ===================
+# Онлайн-магазин настільних рольових ігор
+
+Навчальна база для майбутніх мікросервісів. Магазин продає книги правил, пригоди, набори кубиків та аксесуари для D&D-подібних ігор. Кожна база є самостійним bounded context; між базами немає зовнішніх ключів, а ідентифікатори інтеграційних посилань зберігаються як звичайні значення.
+
+## Запуск платформи
+
+Потрібні .NET 9 SDK і запущений Docker Desktop. З кореня репозиторію:
+
+```powershell
+dotnet run --project Platform.AppHost
+```
+
+Aspire піднімає SQL Server і MongoDB з постійними томами, три сервіси, Aggregator і Gateway. Дочекайтесь стану Running у Aspire Dashboard. Gateway слухає фіксовану адресу `http://localhost:5000`. Aggregator напряму слухає `http://localhost:5104`.
+
+Запити через Gateway:
+
+```powershell
+Invoke-RestMethod http://localhost:5000/api/orders
+Invoke-RestMethod http://localhost:5000/api/catalog/products
+Invoke-RestMethod http://localhost:5000/api/reviews
+Invoke-RestMethod http://localhost:5000/aggregator/
+Invoke-RestMethod http://localhost:5000/aggregator/products/22222222-2222-4222-8222-222222222222
+```
+
+Той самий зведений запит безпосередньо до Aggregator:
+
+```powershell
+Invoke-RestMethod http://localhost:5104/products/22222222-2222-4222-8222-222222222222
+```
+
+`/products/{productId}` збирає картку товару: актуальні дані каталогу, замовлення з цим товаром і відгуки. Якщо один із сервісів недоступний, відповідь лишається `200`, а в `warnings` з’являється пояснення. Поля зі значенням `null` у JSON не потрапляють.
+
+## Контексти та власники даних
+
+| База | Контекст / сервіс | Сутності, що належать лише цьому контексту |
+|---|---|---|
+| Проєкт №1 `RpgOrdersDb` (SQL Server, ADO.NET/Dapper) | Оформлення та виконання замовлень | Customer, SalesOrder, OrderLine, OrderPayment, ProductSnapshot, OrderStatusHistory |
+| Проєкт №2 `RpgCatalogDb` (SQL Server, EF Core) | Каталог і тематичні підбірки | GameSystem, Product, Category, ProductCategory, Collection, CollectionItem |
+| Проєкт №3 `rpg_content` (MongoDB) | Контент і спільнота гравців | Campaign, Session, Review, PlayerProfile |
+
+Замовлення зберігає знімок назви/ціни товару на момент покупки. Каталог є джерелом актуальних описів і цін. Контент MongoDB посилається на ідентифікатори каталогу/замовлення, але не володіє їхніми записами.
+
+## Політика дублювання та узгодження
+
+| Дубльоване поле | Де зберігається | Власник (джерело істини) | Як узгоджується |
+|---|---|---|---|
+| `ProductId` | p2 `Product.Id`; p1 `OrderLine.ProductId`; p3 `Review.productId` | Каталог (p2) | ID передається подією/запитом; посилання не є FK через межу БД |
+| Назва товару | p2 `Product.Name`; p1 `OrderLine.ProductNameSnapshot` | Каталог (p2) | p1 фіксує знімок при оформленні, історичні замовлення не переписуються |
+| Ціна товару | p2 `Product.UnitPrice`; p1 `OrderLine.UnitPriceSnapshot` | Каталог (p2) | p1 фіксує ціну при оформленні; зміни каталогу застосовуються лише до нових замовлень |
+| `CustomerId` та email | p1 `Customer`; p3 `Review.authorCustomerId` / `PlayerProfile.customerId` | Замовлення (p1) | ID та дозволені публічні дані надходять у p3 подією; профіль може кешувати email, оновлюється подією `CustomerUpdated` |
+| Система гри | p2 `GameSystem`; p3 `Campaign.gameSystemId` і `gameSystemName` | Каталог (p2) | ID посилається на каталог, назва в кампанії є знімком і оновлюється подією за потреби |
+| `OrderId` і статус | p1 `SalesOrder`; p3 `Review.orderId` (за наявності) | Замовлення (p1) | ID/статус передаються подіями; Mongo review зберігає тільки потрібний знімок статусу придбання |
+
+Події мають містити версію/час зміни; споживачі обробляють повторну доставку ідемпотентно. У навчальних seed-даних UUID між базами узгоджені вручну. Транзакції не перетинають БД.
+
+## Розгортання з нуля
+
+Потрібні SQL Server 2019+ (або сумісний SQL Server) та MongoDB 6+ із `mongosh`. Скрипти SQL створюють власні бази даних і можуть виконуватись повторно. Запускайте файли в наведеному порядку з обліковим записом, що має право створювати БД:
+
+```powershell
+sqlcmd -S localhost -E -i db/p1/schema.sql
+sqlcmd -S localhost -E -i db/p1/procedures.sql
+sqlcmd -S localhost -E -i db/p1/seed.sql
+sqlcmd -S localhost -E -i db/p2/schema.sql
+sqlcmd -S localhost -E -i db/p2/seed.sql
+mongosh "mongodb://localhost:27017" db/p3/collections.js db/p3/seed.js
+```
+
+Для SQL-аутентифікації замініть `-E` на `-U <user> -P <password>`. Mongo-скрипти допускають повторне виконання. Повний каталог і приклади документів описані в [docs/architecture.md](docs/architecture.md).
+
+## Короткі ERD
+
+**p1 — замовлення:** `Customer 1 ── N SalesOrder 1 ── N OrderLine`; `SalesOrder 1 ── 0..1 OrderPayment`; `ProductSnapshot 1 ── N OrderLine`; `SalesOrder 1 ── N OrderStatusHistory`. ProductSnapshot тут належить контексту замовлень і є мінімальним локальним snapshot, не FK до каталогу.
+
+**p2 — каталог:** `GameSystem 1 ── N Product`; `Product M ── N Category` через `ProductCategory` (власне поле `AssignedAt`); `GameSystem 1 ── N Collection`; `Collection M ── N Product` через `CollectionItem` (власні `Position`, `AddedAt`).
+
+**p3 — спільнота:** `PlayerProfile` містить вбудовані налаштування/персонажів; `Campaign` містить вбудовані сесії і учасників, а посилається на каталог ID; `Review` посилається на Product/Customer ID, вбудовує оцінки аспектів і довільні відповіді анкети.
+
+## Мікросервіс Проєкту №1 — Orders API
+
+Вертикаль реалізована як `Orders.Api → Orders.Bll → Orders.Dal → Orders.Domain`. DAL містить чистий ADO.NET `CustomerRepository`, Dapper `SalesOrderRepository` і `ProductSnapshotRepository` зі спільним `BaseDapperRepository<T>`, ADO.NET `OrderLineRepository` та scoped Unit of Work зі спільними `SqlConnection` і транзакцією. Створення замовлення в BLL однією транзакцією записує заголовок і позиції, беручи назву й ціну з `ProductSnapshot`; статусний перехід користується збереженою процедурою `Order_SetStatus`. Контролери асинхронні й не містять SQL чи бізнес-правил. DTO мають DataAnnotations, мапінг AutoMapper зібраний у BLL, а глобальний обробник віддає `ProblemDetails` для 400/404/409/500.
+
+### Запуск через .NET Aspire
+
+Потрібні .NET 9 SDK та Docker Desktop із запущеним Docker Engine. З кореня репозиторію запустіть:
+
+```powershell
+dotnet run --project Platform.AppHost
+```
+
+Aspire підніме SQL Server у контейнері з persistent data volume, створить `RpgOrdersDb`, передасть connection string API через ресурс `WithReference` і дочекається готовності БД. При першому старті API через DAL застосує вбудовані `db/p1/schema.sql`, `procedures.sql` і `seed.sql`; скрипти ідемпотентні. Відкрийте посилання Aspire Dashboard у терміналі та перейдіть за адресою `orders-api` → Swagger (`/swagger`). Для повторного запуску дані зберігаються у Docker volume. Щоб повністю скинути локальну базу, видаліть volume `sql-data` через Docker Desktop.
+
+Для запуску API поза Aspire використовується `ConnectionStrings:RpgOrdersDb` у `Services/Orders/Orders.Api/appsettings.json`; змініть її на свій SQL Server. Автоініціалізацію можна вимкнути параметром `Database:InitializeOnStartup=false`, якщо схема вже розгорнута окремо.
+
+### Основні API-запити
+
+Swagger доступний за `/swagger`. Приклади нижче припускають, що API слухає `http://localhost:5000`; фактичний URL Aspire показує в Dashboard.
+
+```powershell
+# Список клієнтів і товарів
+curl.exe http://localhost:5000/api/customers
+curl.exe http://localhost:5000/api/products
+
+# Створити замовлення (CustomerId/ProductId беріть із відповідних GET-відповідей)
+curl.exe -X POST http://localhost:5000/api/orders -H "Content-Type: application/json" -d '{"customerId":"11111111-1111-4111-8111-111111111111","lines":[{"productId":"22222222-2222-4222-8222-222222222222","quantity":2}]}'
+
+# Отримати замовлення разом із рядками та RowVersion
+curl.exe http://localhost:5000/api/orders/33333333-3333-4333-8333-333333333333
+
+# Змінити статус (RowVersion скопіюйте з відповіді GET)
+curl.exe -X PATCH http://localhost:5000/api/orders/33333333-3333-4333-8333-333333333333/status -H "Content-Type: application/json" -d '{"status":"Placed","rowVersion":"BASE64_ROWVERSION"}'
+
+# Пом'якшене видалення; відповідь 204 без тіла
+curl.exe -X DELETE http://localhost:5000/api/orders/33333333-3333-4333-8333-333333333333
+```
+
+Ендпоінти `api/customers`, `api/products` і `api/orders` підтримують GET/POST/PUT/DELETE; для замовлення PATCH `/api/orders/{id}/status` виконує бізнес-перехід. POST повертає `201 Created` із `Location`, успішні DELETE — `204`. Некоректні DTO повертають `400`, відсутні записи — `404`, повторний email/SKU, конфлікт конкурентної зміни або недозволений статус — `409` у форматі ProblemDetails. Деталі структури проєктів — у [docs/orders-service.md](docs/orders-service.md).
+
+## Catalog BLL та Web API (Проєкт №2)
+
+`Catalog.Api → Catalog.Bll → Catalog.Dal → Catalog.Domain` реалізує API товарів. BLL працює через `ICatalogUnitOfWork`, DTO, AutoMapper і FluentValidation; контролер не звертається до DbContext. Запуск за замовчуванням застосовує EF-міграції й ідемпотентний demo seed. Каталог підтримує SQL-пагінацію, фільтри, дозволене сортування, Specification pattern і структуроване логування Serilog. Swagger UI доступний на `/swagger`. Докладний порядок запуску та запити для перевірки — у [docs/catalog-api.md](docs/catalog-api.md).
+

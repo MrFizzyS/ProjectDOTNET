@@ -25,5 +25,6 @@
     <ProjectReference Include="..\Services\Reviews\Reviews.Application\Reviews.Application.csproj" IsAspireProjectResource="false" />
     <ProjectReference Include="..\Services\Reviews\Reviews.Infrastructure\Reviews.Infrastructure.csproj" IsAspireProjectResource="false" />
     <ProjectReference Include="..\Services\Reviews\Reviews.Domain\Reviews.Domain.csproj" IsAspireProjectResource="false" />
+    <ProjectReference Include="..\Services\Auth\Auth.Api\Auth.Api.csproj" />
   </ItemGroup>
 </Project>

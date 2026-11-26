@@ -3,6 +3,10 @@
   <Project Path="Platform.EventBus/Platform.EventBus.csproj" />
   <Project Path="Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" />
   <Project Path="Platform.ApiGateway\Platform.ApiGateway.csproj" />
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Auth/">
+    <Project Path="Services/Auth/Auth.Api/Auth.Api.csproj" />
+  </Folder>
   <Project Path="Platform.Aggregator\Platform.Aggregator.csproj" />
   <Project Path="Services\Orders\Orders.Api\Orders.Api.csproj" />
   <Project Path="Services\Orders\Orders.Bll\Orders.Bll.csproj" />

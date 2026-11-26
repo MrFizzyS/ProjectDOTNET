@@ -13,10 +13,12 @@ using Platform.ServiceDefaults;
 using Platform.ServiceDefaults.Caching;
 using Reviews.WebApi.Protos;
 using Serilog;
+using Platform.ServiceDefaults.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
+builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
 builder.Services.AddServiceDiscovery();
 builder.AddRedisDistributedCache("redis",
     configureSettings: s => s.DisableHealthChecks = true,   
@@ -74,6 +76,8 @@ ResilienceLog.Factory = app.Services.GetRequiredService<ILoggerFactory>();
 
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseSerilogRequestLogging();
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapGet("/", () => Results.Ok(new { service = "aggregator" }));
 
@@ -84,7 +88,7 @@ app.MapGet("/products/{productId:guid}", async (
 {
     var overview = await aggregator.GetAsync(productId, cancellationToken);
     return Results.Ok(overview);
-});
+}).RequireAuthorization();
 
 app.MapDefaultEndpoints();
 

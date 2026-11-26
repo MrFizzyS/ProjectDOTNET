@@ -1,9 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Orders.Bll;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Orders.Api.Controllers;
 
-[ApiController,Route("api/orders/customers")]
+[ApiController,Route("api/orders/customers"), Authorize]
 public sealed class CustomersController(ICustomerService service) : ControllerBase
 {
     [HttpGet] public async Task<ActionResult<IReadOnlyList<CustomerDto>>> GetAll(CancellationToken ct)=>Ok(await service.GetAllAsync(ct));

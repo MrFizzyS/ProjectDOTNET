@@ -3,10 +3,12 @@ using Catalog.Bll.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Platform.ServiceDefaults;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Catalog.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/catalog/products")]
 public sealed class ProductsController(
     IProductService productService,

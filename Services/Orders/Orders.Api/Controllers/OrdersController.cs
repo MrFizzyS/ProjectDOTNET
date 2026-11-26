@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Orders.Bll;
 using Platform.ServiceDefaults;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Orders.Api.Controllers;
 
-[ApiController, Route("api/orders")]
+[ApiController, Route("api/orders"), Authorize]
 public sealed class OrdersController(
     IOrderService service,
     ILogger<OrdersController> logger) : ControllerBase
@@ -24,6 +25,7 @@ public sealed class OrdersController(
         CancellationToken ct)
     {
         using var activity = BusinessTelemetry.Source.StartActivity("Order.Create");
+        activity?.SetTag("UserId", User.FindFirst("sub")?.Value);
 
         var created = await service.CreateAsync(dto, ct);
 

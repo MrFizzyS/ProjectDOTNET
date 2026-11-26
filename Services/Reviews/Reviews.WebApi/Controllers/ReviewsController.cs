@@ -11,10 +11,12 @@ using Reviews.Application.Reviews.Commands.UpdateReview;
 using Reviews.Application.Reviews.Queries.GetReviewById;
 using Reviews.Application.Reviews.Queries.GetReviewsList;
 using Reviews.WebApi.Contracts;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Reviews.WebApi.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/reviews")]
 public sealed class ReviewsController(
     ISender sender,

@@ -11,9 +11,11 @@ using Reviews.WebApi.HealthChecks;
 using Reviews.WebApi.Metrics;
 using Platform.EventBus;
 using Reviews.WebApi.IntegrationEvents;
+using Platform.ServiceDefaults.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.AddServiceDefaults();
+builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
 builder.AddRabbitMQClient("messaging");
 builder.Services.AddScoped<ProductRenamedHandler>();
 builder.Services.AddHostedService<CatalogEventsConsumer>();
@@ -49,6 +51,8 @@ builder.Services.AddReviewsHealthChecks(builder.Configuration);
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseSwagger();
 app.UseSwaggerUI();
 app.MapControllers();
