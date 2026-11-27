@@ -12,14 +12,17 @@ public sealed class OrdersController(
     ILogger<OrdersController> logger) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Policy = "orders.read")]
     public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetAll(CancellationToken ct)
         => Ok(await service.GetAllAsync(ct));
 
     [HttpGet("{id:guid}")]
+    [Authorize(Policy = "orders.read")]
     public async Task<ActionResult<OrderDto>> Get(Guid id, CancellationToken ct)
         => Ok(await service.GetAsync(id, ct));
 
     [HttpPost]
+    [Authorize(Policy = "orders.write")]
     public async Task<ActionResult<OrderDto>> Create(
         [FromBody] CreateOrderDto dto,
         CancellationToken ct)
@@ -41,6 +44,7 @@ public sealed class OrdersController(
     }
 
     [HttpPatch("{id:guid}/status")]
+    [Authorize(Policy = "orders.write")]
     public async Task<ActionResult<OrderDto>> ChangeStatus(
         Guid id,
         [FromBody] UpdateOrderStatusDto dto,
@@ -62,6 +66,7 @@ public sealed class OrdersController(
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "orders.write")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {
         using var activity = BusinessTelemetry.Source.StartActivity("Order.Delete");

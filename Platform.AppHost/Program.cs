@@ -6,7 +6,8 @@ var sqlServer = builder.AddSqlServer("sql", sqlPassword)
 
 var ordersDatabase = sqlServer.AddDatabase("RpgOrdersDb");
 var catalogDatabase = sqlServer.AddDatabase("CatalogDb", "RpgCatalogDb");
-var identityDatabase = sqlServer.AddDatabase("IdentityDb");                       
+var identityDatabase = sqlServer.AddDatabase("IdentityDb");
+var identityServerDatabase = sqlServer.AddDatabase("IdentityServerDb");          
 
 var mongoServer = builder.AddMongoDB("mongo")
     .WithDataVolume();
@@ -21,17 +22,42 @@ var rabbit = builder.AddRabbitMQ("messaging", password: rabbitPassword)
     .WithDataVolume()
     .WithManagementPlugin(port: 15672);
 
-var jwtSecret = builder.AddParameter("jwt-secret", secret: true);                 
+var jwtSecret = builder.AddParameter("jwt-secret", secret: true);
+var aggregatorSecret = builder.AddParameter("aggregator-secret", secret: true);   
+var postmanSecret = builder.AddParameter("postman-secret", secret: true);         
 
-IResourceBuilder<T> WithJwt<T>(IResourceBuilder<T> resource) where T : IResourceWithEnvironment =>  
+var authMode = builder.Configuration["Auth:Mode"] ?? "Identity";                  
+const string IdentityServerUrl = "http://localhost:5200";                        
+
+IResourceBuilder<T> WithJwt<T>(IResourceBuilder<T> resource) where T : IResourceWithEnvironment =>
     resource
         .WithEnvironment("Jwt__SecretKey", jwtSecret)
         .WithEnvironment("Jwt__Issuer", "platform-auth")
         .WithEnvironment("Jwt__Audience", "platform-api");
+                                  
+IResourceBuilder<T> WithAuth<T>(IResourceBuilder<T> resource, string? audience) where T : IResourceWithEnvironment
+{
+    resource.WithEnvironment("Auth__Mode", authMode);
+    if (authMode == "IdentityServer")
+    {
+        resource.WithEnvironment("Auth__Authority", IdentityServerUrl);
+        if (audience is not null) resource.WithEnvironment("Auth__Audience", audience);
+    }
+    return resource;
+}
 
-var authApi = builder.AddProject<Projects.Auth_Api>("auth-api")                   
+var identityServer = builder.AddProject<Projects.Platform_IdentityServer>("identity-server")   
+    .WithHttpEndpoint(port: 5200, name: "http")
+    .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WithEnvironment("Clients__AggregatorSecret", aggregatorSecret)
+    .WithEnvironment("Clients__PostmanSecret", postmanSecret)
+    .WithReference(identityServerDatabase).WaitFor(identityServerDatabase)
+    .WithHttpHealthCheck("/health/live", endpointName: "http");
+
+var authApi = builder.AddProject<Projects.Auth_Api>("auth-api")
     .WithHttpEndpoint(port: 5105, name: "http")
     .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+    .WithEnvironment("Auth__Mode", "Identity") 
     .WithReference(identityDatabase).WaitFor(identityDatabase)
     .WithHttpHealthCheck("/health/live", endpointName: "http");
 WithJwt(authApi);
@@ -43,7 +69,8 @@ var ordersApi = builder.AddProject<Projects.Orders_Api>("orders-api")
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
-WithJwt(ordersApi);                                                               
+WithJwt(ordersApi);
+WithAuth(ordersApi, "orders-api");                                                 
 
 var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
     .WithHttpEndpoint(port: 5102, name: "http")
@@ -52,7 +79,8 @@ var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
-WithJwt(catalogApi);                                                              
+WithJwt(catalogApi);
+WithAuth(catalogApi, "catalog-api");                                               
 
 var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
     .WithHttpEndpoint(port: 5103, name: "http")
@@ -61,7 +89,8 @@ var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
-WithJwt(reviewsApi);                                                              
+WithJwt(reviewsApi);
+WithAuth(reviewsApi, "reviews-api");                                               
 
 var aggregator = builder.AddProject<Projects.Platform_Aggregator>("aggregator")
     .WithHttpEndpoint(port: 5104, name: "http")
@@ -69,17 +98,21 @@ var aggregator = builder.AddProject<Projects.Platform_Aggregator>("aggregator")
     .WithReference(catalogApi).WaitFor(catalogApi)
     .WithReference(reviewsApi).WaitFor(reviewsApi)
     .WithReference(redis).WaitFor(redis)
+    .WithEnvironment("Auth__ClientId", "aggregator")                               
+    .WithEnvironment("Auth__ClientSecret", aggregatorSecret)                       
     .WithHttpHealthCheck("/health/ready", endpointName: "http");
-WithJwt(aggregator);                                                              
+WithJwt(aggregator);
+WithAuth(aggregator, "aggregator-api");                                            
 
 var gateway = builder.AddProject<Projects.Platform_ApiGateway>("gateway")
     .WithHttpEndpoint(port: 5000, name: "http")
-    .WithReference(authApi).WaitFor(authApi)                                      
+    .WithReference(authApi).WaitFor(authApi)
     .WithReference(ordersApi).WaitFor(ordersApi)
     .WithReference(catalogApi).WaitFor(catalogApi)
     .WithReference(reviewsApi).WaitFor(reviewsApi)
     .WithReference(aggregator).WaitFor(aggregator)
     .WithHttpHealthCheck("/health/live", endpointName: "http");
-WithJwt(gateway);                                                                 
+WithJwt(gateway);
+WithAuth(gateway, null);                                                           
 
 builder.Build().Run();

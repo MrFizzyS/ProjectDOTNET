@@ -1,0 +1,10 @@
+@page
+@model LoginModel
+<h2>Platform IdentityServer: Login</h2>
+<form method="post">
+    <input type="hidden" asp-for="Input.ReturnUrl" />
+    <div style="color:red" asp-validation-summary="All"></div>
+    <p><label>Username <input asp-for="Input.Username" /></label></p>
+    <p><label>Password <input asp-for="Input.Password" type="password" /></label></p>
+    <button type="submit">Login</button>
+</form>

@@ -14,11 +14,15 @@ using Platform.ServiceDefaults.Caching;
 using Reviews.WebApi.Protos;
 using Serilog;
 using Platform.ServiceDefaults.Security;
+using Platform.Aggregator.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 builder.Services.AddPlatformJwtAuthentication(builder.Configuration);
+builder.Services.AddHttpClient("token-client");
+builder.Services.AddSingleton<ClientCredentialsTokenProvider>();
+builder.Services.AddTransient<ClientCredentialsHandler>();
 builder.Services.AddServiceDiscovery();
 builder.AddRedisDistributedCache("redis",
     configureSettings: s => s.DisableHealthChecks = true,   
@@ -35,18 +39,21 @@ builder.Services.AddGrpcClient<CatalogGrpc.CatalogGrpcClient>(o => o.Address = n
     .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Catalog.ToGrpcServiceConfig())
     .AddProfileResilience(ResilienceProfiles.Catalog)
     .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddHttpMessageHandler<ClientCredentialsHandler>()
     .AddServiceDiscovery();
 
 builder.Services.AddGrpcClient<OrdersGrpc.OrdersGrpcClient>(o => o.Address = new Uri("https://_grpc.orders-api"))
     .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Orders.ToGrpcServiceConfig())
     .AddProfileResilience(ResilienceProfiles.Orders)
     .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddHttpMessageHandler<ClientCredentialsHandler>()
     .AddServiceDiscovery();
 
 builder.Services.AddGrpcClient<ReviewsGrpc.ReviewsGrpcClient>(o => o.Address = new Uri("https://_grpc.reviews-api"))
     .ConfigureChannel(c => c.ServiceConfig = ResilienceProfiles.Reviews.ToGrpcServiceConfig())
     .AddProfileResilience(ResilienceProfiles.Reviews)
     .AddHttpMessageHandler<CorrelationIdDelegatingHandler>()
+    .AddHttpMessageHandler<ClientCredentialsHandler>()
     .AddServiceDiscovery();
 
 foreach (var service in new[] { "catalog-api", "orders-api", "reviews-api" })
@@ -88,7 +95,7 @@ app.MapGet("/products/{productId:guid}", async (
 {
     var overview = await aggregator.GetAsync(productId, cancellationToken);
     return Results.Ok(overview);
-}).RequireAuthorization();
+}).RequireAuthorization("aggregator.read");
 
 app.MapDefaultEndpoints();
 

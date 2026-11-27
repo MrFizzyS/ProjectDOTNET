@@ -15,6 +15,7 @@ public sealed class ProductsController(
     ILogger<ProductsController> logger) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Policy = "catalog.read")]
     [ProducesResponseType(typeof(PagedResultDto<ProductDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<PagedResultDto<ProductDto>>> GetAll(
         [FromQuery] ProductQueryDto query,
@@ -22,6 +23,7 @@ public sealed class ProductsController(
         => Ok(await productService.GetAllAsync(query, cancellationToken));
 
     [HttpGet("{id:guid}")]
+    [Authorize(Policy = "catalog.read")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<ProductDto>> GetById(
@@ -30,6 +32,7 @@ public sealed class ProductsController(
         => Ok(await productService.GetByIdAsync(id, cancellationToken));
 
     [HttpPost]
+    [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
@@ -54,6 +57,7 @@ public sealed class ProductsController(
     }
 
     [HttpPut("{id:guid}")]
+    [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -80,6 +84,7 @@ public sealed class ProductsController(
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]

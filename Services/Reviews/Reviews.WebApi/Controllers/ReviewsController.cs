@@ -24,6 +24,7 @@ public sealed class ReviewsController(
     ILogger<ReviewsController> logger) : ControllerBase
 {
     [HttpGet]
+    [Authorize(Policy = "reviews.read")]
     [ProducesResponseType(typeof(PagedResult<ReviewResponse>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PagedResult<ReviewResponse>>> GetList(
@@ -36,6 +37,7 @@ public sealed class ReviewsController(
     }
 
     [HttpGet("{id}")]
+    [Authorize(Policy = "reviews.read")]
     [ProducesResponseType(typeof(ReviewResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -55,6 +57,7 @@ public sealed class ReviewsController(
     }
 
     [HttpPost]
+    [Authorize(Policy = "reviews.write")]
     [ProducesResponseType(typeof(ReviewResponse), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status409Conflict)]
@@ -90,6 +93,7 @@ public sealed class ReviewsController(
     }
 
     [HttpPut("{id}")]
+    [Authorize(Policy = "reviews.write")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -120,6 +124,7 @@ public sealed class ReviewsController(
     }
 
     [HttpDelete("{id}")]
+    [Authorize(Policy = "reviews.write")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
