@@ -1,3 +1,4 @@
+﻿using Platform.ServiceDefaults.Security;
 using Catalog.Bll.Contracts;
 using Catalog.Bll.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -14,7 +15,7 @@ public sealed class ProductsController(
     IProductService productService,
     ILogger<ProductsController> logger) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet, RequirePermission("products", "read")]
     [Authorize(Policy = "catalog.read")]
     [ProducesResponseType(typeof(PagedResultDto<ProductDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<PagedResultDto<ProductDto>>> GetAll(
@@ -22,7 +23,7 @@ public sealed class ProductsController(
         CancellationToken cancellationToken)
         => Ok(await productService.GetAllAsync(query, cancellationToken));
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), RequirePermission("products", "read")]
     [Authorize(Policy = "catalog.read")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -31,7 +32,7 @@ public sealed class ProductsController(
         CancellationToken cancellationToken)
         => Ok(await productService.GetByIdAsync(id, cancellationToken));
 
-    [HttpPost]
+    [HttpPost, RequirePermission("products", "create")]
     [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -56,7 +57,7 @@ public sealed class ProductsController(
         return CreatedAtAction(nameof(GetById), new { id = created.ProductId }, created);
     }
 
-    [HttpPut("{id:guid}")]
+    [HttpPut("{id:guid}"), RequirePermission("products", "update")]
     [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
@@ -83,7 +84,7 @@ public sealed class ProductsController(
         return Ok(updated);
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), RequirePermission("products", "delete")]
     [Authorize(Policy = "catalog.write")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]

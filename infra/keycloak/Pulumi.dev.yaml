@@ -1,0 +1,4 @@
+encryptionsalt: v1:eJakX+nnc54=:v1:+NQIEOVM0OsIEDky:zkO7dqk8Y9nC0MYelFuRSRWjakG+BQ==
+config:
+  platform-keycloak:kcAdminPassword:
+    secure: v1:RVQ05wDUd2vuo9kD:Ij/uiY/+AQKXPLGL1iN72JH7iuz7lR8BCl4fArhL3YYdv7U=

@@ -8,6 +8,9 @@
   <Folder Name="/Services/Auth/">
     <Project Path="Services/Auth/Auth.Api/Auth.Api.csproj" />
   </Folder>
+  <Folder Name="/Services/Payments/">
+    <Project Path="Services/Payments/Payments.Api/Payments.Api.csproj" />
+  </Folder>
   <Project Path="Platform.Aggregator\Platform.Aggregator.csproj" />
   <Project Path="Services\Orders\Orders.Api\Orders.Api.csproj" />
   <Project Path="Services\Orders\Orders.Bll\Orders.Bll.csproj" />

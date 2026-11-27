@@ -1,3 +1,4 @@
+﻿using Platform.ServiceDefaults.Security;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Orders.Bll;
@@ -11,17 +12,17 @@ public sealed class OrdersController(
     IOrderService service,
     ILogger<OrdersController> logger) : ControllerBase
 {
-    [HttpGet]
+    [HttpGet, RequirePermission("orders", "read")]
     [Authorize(Policy = "orders.read")]
     public async Task<ActionResult<IReadOnlyList<OrderDto>>> GetAll(CancellationToken ct)
         => Ok(await service.GetAllAsync(ct));
 
-    [HttpGet("{id:guid}")]
+    [HttpGet("{id:guid}"), RequirePermission("orders", "read")]
     [Authorize(Policy = "orders.read")]
     public async Task<ActionResult<OrderDto>> Get(Guid id, CancellationToken ct)
         => Ok(await service.GetAsync(id, ct));
 
-    [HttpPost]
+    [HttpPost, RequirePermission("orders", "create")]
     [Authorize(Policy = "orders.write")]
     public async Task<ActionResult<OrderDto>> Create(
         [FromBody] CreateOrderDto dto,
@@ -43,7 +44,7 @@ public sealed class OrdersController(
         return CreatedAtAction(nameof(Get), new { id = created.OrderId }, created);
     }
 
-    [HttpPatch("{id:guid}/status")]
+    [HttpPatch("{id:guid}/status"), RequirePermission("orders", "update")]
     [Authorize(Policy = "orders.write")]
     public async Task<ActionResult<OrderDto>> ChangeStatus(
         Guid id,
@@ -65,7 +66,7 @@ public sealed class OrdersController(
         return Ok(updated);
     }
 
-    [HttpDelete("{id:guid}")]
+    [HttpDelete("{id:guid}"), RequirePermission("orders", "delete")]
     [Authorize(Policy = "orders.write")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
     {

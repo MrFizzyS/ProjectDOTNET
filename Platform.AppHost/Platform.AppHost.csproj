@@ -8,6 +8,7 @@
     <PackageReference Include="Aspire.Hosting.Redis" Version="9.5.2" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="9.5.2" />
     <PackageReference Include="Aspire.Hosting.MongoDB" Version="9.5.2" />
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="9.5.*-*" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Platform.ServiceDefaults\Platform.ServiceDefaults.csproj" IsAspireProjectResource="false" />
@@ -27,5 +28,6 @@
     <ProjectReference Include="..\Services\Reviews\Reviews.Domain\Reviews.Domain.csproj" IsAspireProjectResource="false" />
     <ProjectReference Include="..\Services\Auth\Auth.Api\Auth.Api.csproj" />
     <ProjectReference Include="..\Platform.IdentityServer\Platform.IdentityServer.csproj" />
+    <ProjectReference Include="..\Services\Payments\Payments.Api\Payments.Api.csproj" />
   </ItemGroup>
 </Project>

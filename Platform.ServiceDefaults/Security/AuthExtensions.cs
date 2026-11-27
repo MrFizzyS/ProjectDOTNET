@@ -1,7 +1,6 @@
 using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -56,10 +55,12 @@ public static class AuthExtensions
                 break;
 
             case "IdentityServer":
-                scopeBased = true;
+            case "Keycloak":
+                var isKeycloak = mode == "Keycloak";
+                scopeBased = !isKeycloak;
                 var authority = configuration["Auth:Authority"]
                     ?? throw new InvalidOperationException("Auth:Authority is missing.");
-                var audience = configuration["Auth:Audience"];
+                var audience = isKeycloak ? null : configuration["Auth:Audience"];
                 auth.AddJwtBearer(o =>
                 {
                     o.Authority = authority;
@@ -67,7 +68,7 @@ public static class AuthExtensions
                     o.MapInboundClaims = false;
                     if (!string.IsNullOrWhiteSpace(audience)) o.Audience = audience;
                     else o.TokenValidationParameters.ValidateAudience = false;
-                    o.TokenValidationParameters.NameClaimType = "name";
+                    o.TokenValidationParameters.NameClaimType = isKeycloak ? "preferred_username" : "name";
                     o.TokenValidationParameters.RoleClaimType = "role";
                 });
                 break;
@@ -85,6 +86,8 @@ public static class AuthExtensions
                     if (scopeBased) p.RequireAssertion(ctx => HasScope(ctx.User, scope));
                 });
         });
+
+        services.AddPlatformPermissions();
         return services;
     }
 
