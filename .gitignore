@@ -3,3 +3,5 @@
 .vs/
 *.user
 *.suo
+Platform.AppHost/aspirate-state.json
+Platform.AppHost/aspirate-output/.env

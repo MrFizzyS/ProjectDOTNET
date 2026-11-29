@@ -1,4 +1,8 @@
 var builder = DistributedApplication.CreateBuilder(args);
+IResourceBuilder<ProjectResource> WithGrpc(IResourceBuilder<ProjectResource> resource, int port) =>
+    builder.ExecutionContext.IsRunMode
+        ? resource.WithHttpsEndpoint(port: port, name: "grpc")
+        : resource;
 
 var sqlPassword = builder.AddParameter("sql-password", secret: true);
 var sqlServer = builder.AddSqlServer("sql", sqlPassword)
@@ -78,9 +82,10 @@ var authApi = builder.AddProject<Projects.Auth_Api>("auth-api")
     .WithHttpHealthCheck("/health/live", endpointName: "http");
 WithJwt(authApi);
 
-var ordersApi = builder.AddProject<Projects.Orders_Api>("orders-api")
-    .WithHttpEndpoint(port: 5101, name: "http")
-    .WithHttpsEndpoint(port: 7101, name: "grpc")
+var ordersApi = WithGrpc(
+        builder.AddProject<Projects.Orders_Api>("orders-api")
+            .WithHttpEndpoint(port: 5101, name: "http"),
+        7101)
     .WithReference(ordersDatabase).WaitFor(ordersDatabase)
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)
@@ -88,9 +93,10 @@ var ordersApi = builder.AddProject<Projects.Orders_Api>("orders-api")
 WithJwt(ordersApi);
 WithAuth(ordersApi, "orders-api");
 
-var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
-    .WithHttpEndpoint(port: 5102, name: "http")
-    .WithHttpsEndpoint(port: 7102, name: "grpc")
+var catalogApi = WithGrpc(
+        builder.AddProject<Projects.Catalog_Api>("catalog-api")
+            .WithHttpEndpoint(port: 5102, name: "http"),
+        7102)
     .WithReference(catalogDatabase).WaitFor(catalogDatabase)
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)
@@ -98,9 +104,10 @@ var catalogApi = builder.AddProject<Projects.Catalog_Api>("catalog-api")
 WithJwt(catalogApi);
 WithAuth(catalogApi, "catalog-api");
 
-var reviewsApi = builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
-    .WithHttpEndpoint(port: 5103, name: "http")
-    .WithHttpsEndpoint(port: 7103, name: "grpc")
+var reviewsApi = WithGrpc(
+        builder.AddProject<Projects.Reviews_WebApi>("reviews-api")
+            .WithHttpEndpoint(port: 5103, name: "http"),
+        7103)
     .WithReference(reviewsDatabase).WaitFor(reviewsDatabase)
     .WithReference(redis).WaitFor(redis)
     .WithReference(rabbit).WaitFor(rabbit)

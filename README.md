@@ -30,6 +30,39 @@ Invoke-RestMethod http://localhost:5104/products/22222222-2222-4222-8222-2222222
 
 `/products/{productId}` збирає картку товару: актуальні дані каталогу, замовлення з цим товаром і відгуки. Якщо один із сервісів недоступний, відповідь лишається `200`, а в `warnings` з’являється пояснення. Поля зі значенням `null` у JSON не потрапляють.
 
+## Розгортання в Kubernetes
+
+Потрібні Docker Desktop з увімкненим Kubernetes, `kubectl`, `dotnet tool install -g aspirate`.
+
+**Aspir8 (уся платформа):**
+
+```powershell
+cd Platform.AppHost
+aspirate init
+aspirate generate
+aspirate apply
+kubectl port-forward service/gateway 8080:<порт-сервісу>
+aspirate destroy
+```
+
+Маніфести лежать у `Platform.AppHost/aspirate-output/` (без відкритих секретів).
+
+**Вручну (gateway + catalog-api + SQL Server, Redis, RabbitMQ):** власні маніфести в `deploy/k8s/`,
+Dockerfile у `Services/Catalog/Catalog.Api/` і `Platform.ApiGateway/`.
+Секрети створюються командами `kubectl create secret` (див. `deploy/k8s/README.md`) і в репозиторії не зберігаються.
+
+```powershell
+docker build -t catalog-api:v1 -f Services/Catalog/Catalog.Api/Dockerfile .
+docker build -t gateway:v1 -f Platform.ApiGateway/Dockerfile .
+kubectl apply -f deploy/k8s/configmap.yaml
+kubectl apply -f deploy/k8s/infra-deployment.yaml -f deploy/k8s/infra-service.yaml
+kubectl apply -f deploy/k8s/catalog-api-deployment.yaml -f deploy/k8s/catalog-api-service.yaml
+kubectl apply -f deploy/k8s/gateway-deployment.yaml -f deploy/k8s/gateway-service.yaml
+kubectl port-forward service/gateway 8080:80
+```
+
+Health endpoints `/health/live` і `/health/ready` реєструються в `Platform.ServiceDefaults` (`MapDefaultEndpoints`) у всіх середовищах.
+
 ## Контексти та власники даних
 
 | База | Контекст / сервіс | Сутності, що належать лише цьому контексту |

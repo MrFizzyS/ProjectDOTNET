@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  Auth__Mode: "Identity"
+  Jwt__Issuer: "platform-auth"
+  Jwt__Audience: "platform-api"
+  services__catalog-api__http__0: "http://catalog-api"
+  services__orders-api__http__0: "http://orders-api"
+  services__auth-api__http__0: "http://auth-api"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalog-config
+data:
+  ASPNETCORE_ENVIRONMENT: "Production"
+  Auth__Mode: "Identity"
+  Jwt__Issuer: "platform-auth"
+  Jwt__Audience: "platform-api"
+  ConnectionStrings__redis: "redis:6379"
